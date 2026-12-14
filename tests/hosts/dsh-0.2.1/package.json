@@ -1,5 +1,5 @@
 {
-  "name": "dsh-kimi-subscription-host-dsh-0.2.1",
+  "name": "dsh-moonrail-kimi-host-dsh-0.2.1",
   "private": true,
   "description": "The DeepSeek Harness 0.2.1-rc.5 host packages, as the desktop app ships them; `pnpm run test:dsh-0.2.1` runs the test suite against them",
   "type": "module",

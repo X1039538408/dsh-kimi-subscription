@@ -284,7 +284,7 @@ test('an aborted sign-in rejects with the abort reason', async () => {
 
 test('classification walks the wrapper pi-ai puts around provider failures', () => {
   const inner = new KimiOAuthError('oauth/denied', 'denied')
-  const wrapped = new Error('OAuth refresh failed for kimi-subscription', { cause: new Error('models', { cause: inner }) })
+  const wrapped = new Error('OAuth refresh failed for moonrail-kimi', { cause: new Error('models', { cause: inner }) })
   assert.equal(classifyKimiOAuthFailure(wrapped), 'denied')
   assert.equal(classifyKimiOAuthFailure(new Error('unrelated')), undefined)
   assert.equal(classifyKimiOAuthFailure(undefined), undefined)

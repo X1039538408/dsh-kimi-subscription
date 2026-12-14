@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0 — 2026-12-14 (Moonrail)
+
+- First independent Moonrail for Kimi release: new package identity, bilingual branding, original icon, and updates through the DSH plugin market.
+- Keeps DSH 0.3.0-rc.2 support. Prior releases listed below belong to the parent project or the pre-rename build.
+
 ## 1.5.3 — 2026-12-14
 
 - Compatibility fork: add DeepSeek Harness 0.3.0-rc.2 support while keeping the existing 0.1/0.2 compatibility range.

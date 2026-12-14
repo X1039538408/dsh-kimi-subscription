@@ -8,7 +8,8 @@ const read = (path, encoding = 'utf8') => readFile(new URL(`../${path}`, import.
 
 test('plugin card icon is declared, packaged, and within the host byte limit', async () => {
   const manifest = JSON.parse(await read('package.json'))
-  assert.equal(manifest.icon, './icon-subscription.webp', 'DSH reads the top-level icon field')
+  assert.equal(manifest.icon, './icon-moonrail.svg', 'DSH reads the top-level icon field')
+  assert.equal(manifest.exports['./icon'], manifest.icon)
   assert.equal(manifest.exports['./package.json'], './package.json', 'DSH must resolve the exported manifest')
 
   const root = await realpath(fileURLToPath(new URL('../', import.meta.url)))
@@ -20,9 +21,9 @@ test('plugin card icon is declared, packaged, and within the host byte limit', a
 
   const bytes = await readFile(iconPath)
   assert.ok(bytes.length > 0 && bytes.length <= 256 * 1024, 'DSH admits icon files of at most 256 KiB')
-  assert.equal(bytes.toString('ascii', 0, 4), 'RIFF')
-  assert.equal(bytes.toString('ascii', 8, 12), 'WEBP')
-  assert.equal(bytes.readUInt32LE(4) + 8, bytes.length, 'WebP container must be complete')
+  const svg = bytes.toString('utf8')
+  assert.match(svg, /^<svg\b[^>]*viewBox="0 0 36 36"[^>]*>[\s\S]+<\/svg>\s*$/u)
+  assert.doesNotMatch(svg, /<(?:script|image|style|foreignObject)\b|\bon\w+\s*=/iu)
 })
 
 test('plugin card title and description are localized through exported locale files', async () => {
@@ -30,7 +31,7 @@ test('plugin card title and description are localized through exported locale fi
   assert.equal(manifest.exports['./locale/*.json'], './locale/*.json', 'DSH resolves <package>/locale/<lang>.json through exports')
   assert.ok(manifest.files.includes('locale/*.json'), 'publish files must include the locale files')
 
-  const expected = { en: 'Kimi Subscription', 'zh-CN': 'Kimi 订阅' }
+  const expected = { en: 'Moonrail for Kimi', 'zh-CN': '月轨 · Kimi 订阅' }
   const languageId = /^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$/u
   const present = (await readdir(new URL('../locale/', import.meta.url))).filter(name => name.endsWith('.json'))
   assert.deepEqual(present.sort(), Object.keys(expected).map(id => `${id}.json`).sort())
@@ -43,15 +44,15 @@ test('plugin card title and description are localized through exported locale fi
   }
 })
 
-test('release package includes bilingual documentation and the README mascot', async () => {
+test('release package includes bilingual documentation and the Moonrail icon', async () => {
   const manifest = JSON.parse(await read('package.json'))
-  const required = ['README.md', 'README.en.md', 'docs/guide.zh-CN.md', 'docs/guide.en.md', 'docs/assets/dsh-kimi-mascot.png']
+  const required = ['README.md', 'README.en.md', 'docs/guide.zh-CN.md', 'docs/guide.en.md', 'icon-moonrail.svg']
   for (const path of required) {
     assert.ok(manifest.files.includes(path), `publish files must include ${path}`)
     assert.ok((await read(path, null)).length > 0, `${path} must exist and be nonempty`)
   }
   for (const path of ['README.md', 'README.en.md']) {
-    assert.ok((await read(path)).includes('docs/assets/dsh-kimi-mascot.png'))
+    assert.ok((await read(path)).includes('icon-moonrail.svg'))
   }
   for (const path of ['docs/guide.zh-CN.md', 'docs/guide.en.md']) {
     const guide = await read(path)

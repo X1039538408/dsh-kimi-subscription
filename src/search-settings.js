@@ -1,6 +1,6 @@
 import z from '@deepseek-ai/schemastery'
 
-export const SETTINGS_NAMESPACE = 'kimi-subscription'
+export const SETTINGS_NAMESPACE = 'moonrail-kimi'
 export const SEARCH_PROVIDER_FIELD = 'searchProvider'
 export const SEARCH_PROVIDER_DEFAULT = 'default'
 export const SEARCH_PROVIDER_AUTO = 'auto'

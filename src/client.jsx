@@ -7,7 +7,7 @@ import { readLoginProgress } from './login-progress.js'
 
 export const inject = ['slots', 'locale', 'connection', 'modelDirectories']
 
-const NS = 'settings.kimiSubscription'
+const NS = 'settings.moonrailKimi'
 const TERMINAL_PHASES = new Set(['authenticated', 'failed', 'cancelled'])
 // Host-classified login failures. The host never forwards provider text, so the
 // name of the failing step is the whole diagnostic the browser gets.
@@ -19,7 +19,7 @@ const FAILURE_REASON_KEYS = Object.freeze({
   network: 'failedNetwork',
   unreachable: 'failedUnreachable',
 })
-const QUICK_USAGE_REFRESH_EVENT = 'dsh-kimi-subscription:refresh-quick-usage'
+const QUICK_USAGE_REFRESH_EVENT = 'dsh-moonrail-kimi:refresh-quick-usage'
 const QUICK_USAGE_REFRESH_MS = 60_000
 // The host's region IDs, with the copy that names each one.
 const REGION_KEYS = Object.freeze({
@@ -30,9 +30,9 @@ const DEFAULT_REGION = 'mainland-cn'
 const regionKey = value => Object.hasOwn(REGION_KEYS, value) ? REGION_KEYS[value] : undefined
 
 const zh = {
-  nav: 'Kimi 订阅',
+  nav: '月轨 · Kimi 订阅',
   title: 'Kimi Code 订阅',
-  intro: '使用 Kimi Code 会员订阅，不会与按量计费的 Kimi Open Platform 混用。模型会显示在 Kimi subscription 分组。',
+  intro: '使用 Kimi Code 会员订阅，不会与按量计费的 Kimi Open Platform 混用。模型会显示在 Moonrail for Kimi 分组。',
   loading: '正在读取登录状态…',
   connected: '已连接',
   disconnected: '未连接',
@@ -66,7 +66,7 @@ const zh = {
   failedNetwork: '无法连接 Kimi 授权服务，请检查网络或代理设置。',
   failedUnreachable: 'Kimi 授权服务返回异常，请稍后重试。',
   loadFailed: '无法读取 Kimi 订阅状态。',
-  readyHint: '现在可在模型选择器的 Kimi subscription 分组中选择订阅模型。',
+  readyHint: '现在可在模型选择器的 Moonrail for Kimi 分组中选择订阅模型。',
   usageTitle: '订阅余量',
   usageLoading: '正在读取余量…',
   usageFailed: '无法读取订阅余量。',
@@ -95,7 +95,7 @@ const zh = {
   versionUpToDate: '已是最新版本。',
   versionAvailable: '发现新版本 v{version}。',
   versionLinked: '当前为本地开发安装，请在插件仓库拉取最新代码并重新构建。',
-  versionManual: '请在终端运行 dsh plugin --profile web add dsh-kimi-subscription@latest 完成更新。',
+  versionManual: '请在 DSH 插件市场中更新「月轨 · Kimi 订阅」。',
   versionUpdate: '更新插件',
   versionUpdating: '正在更新…',
   versionUpdateFailed: '更新失败，请重试或在终端手动更新。',
@@ -121,9 +121,9 @@ const zh = {
 }
 
 const en = {
-  nav: 'Kimi subscription',
+  nav: 'Moonrail for Kimi',
   title: 'Kimi Code subscription',
-  intro: 'Use a Kimi Code membership without mixing it with pay-as-you-go Kimi Open Platform credentials. Models appear under Kimi subscription.',
+  intro: 'Use a Kimi Code membership without mixing it with pay-as-you-go Kimi Open Platform credentials. Models appear under Moonrail for Kimi.',
   loading: 'Reading connection status…',
   connected: 'Connected',
   disconnected: 'Not connected',
@@ -157,7 +157,7 @@ const en = {
   failedNetwork: 'Could not reach the Kimi authorization service. Check your network or proxy settings.',
   failedUnreachable: 'The Kimi authorization service returned an error. Try again shortly.',
   loadFailed: 'Could not read Kimi subscription status.',
-  readyHint: 'You can now select a subscription model from the Kimi subscription group.',
+  readyHint: 'You can now select a subscription model from the Moonrail for Kimi group.',
   usageTitle: 'Subscription usage',
   usageLoading: 'Reading usage…',
   usageFailed: 'Could not read subscription usage.',
@@ -186,7 +186,7 @@ const en = {
   versionUpToDate: 'You are on the latest version.',
   versionAvailable: 'A new version v{version} is available.',
   versionLinked: 'Installed from a local checkout; pull and rebuild the plugin repository to update.',
-  versionManual: 'Run dsh plugin --profile web add dsh-kimi-subscription@latest in a terminal to update.',
+  versionManual: 'Update Moonrail for Kimi from the DSH plugin market.',
   versionUpdate: 'Update plugin',
   versionUpdating: 'Updating…',
   versionUpdateFailed: 'The update failed. Try again or update manually in a terminal.',
@@ -488,7 +488,7 @@ function SearchProviderCard({ call, t }) {
     }).catch(() => setError(true)).finally(() => setBusy(false))
   }
 
-  const choice = (value, label, hint) => <Choice key={value} name="kimi-subscription-search-provider" value={value} checked={pref?.searchProvider === value} disabled={busy || pref?.writable !== true} onSelect={select} label={label} hint={hint} />
+  const choice = (value, label, hint) => <Choice key={value} name="moonrail-kimi-search-provider" value={value} checked={pref?.searchProvider === value} disabled={busy || pref?.writable !== true} onSelect={select} label={label} hint={hint} />
 
   return <div className="kimiSubscriptionCard">
     <div className="kimiUsageHeader"><h3>{t('searchTitle')}</h3><span className="kimiSubscriptionMethod">{t('searchScope')}</span></div>
@@ -634,8 +634,8 @@ function KimiSection({ rpc, t }) {
         <div className="kimiSubscriptionFlow">
           <div><h3>{t('regionTitle')}</h3><p className="kimiSubscriptionHint">{t('regionHint')}</p></div>
           <div className="kimiSubscriptionChoices" role="radiogroup" aria-label={t('regionTitle')}>
-            <Choice name="kimi-subscription-region" value="mainland-cn" checked={region === 'mainland-cn'} disabled={busy} onSelect={setRegion} label={t('regionMainland')} hint={t('regionMainlandHint')} />
-            <Choice name="kimi-subscription-region" value="global" checked={region === 'global'} disabled={busy} onSelect={setRegion} label={t('regionGlobal')} hint={t('regionGlobalHint')} />
+            <Choice name="moonrail-kimi-region" value="mainland-cn" checked={region === 'mainland-cn'} disabled={busy} onSelect={setRegion} label={t('regionMainland')} hint={t('regionMainlandHint')} />
+            <Choice name="moonrail-kimi-region" value="global" checked={region === 'global'} disabled={busy} onSelect={setRegion} label={t('regionGlobal')} hint={t('regionGlobalHint')} />
           </div>
         </div>
         <form className="kimiSubscriptionForm" onSubmit={saveApiKey}>
@@ -665,19 +665,19 @@ function KimiSection({ rpc, t }) {
 }
 
 export function apply(ctx) {
-  ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'kimi-subscription: copy')
+  ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'moonrail-kimi: copy')
   ctx.effect(() => {
     const tag = document.createElement('style')
-    tag.dataset.plugin = 'dsh-kimi-subscription'
+    tag.dataset.plugin = 'dsh-moonrail-kimi'
     tag.textContent = STYLE
     document.head.append(tag)
     return () => tag.remove()
-  }, 'kimi-subscription: style')
+  }, 'moonrail-kimi: style')
   const connection = ctx.get('connection')
   const t = ctx.locale.bind(NS)
   ctx.slots.inject('settings.section', () => ctx.slots.register({
     name: 'settings.section',
-    id: 'kimi-subscription',
+    id: 'moonrail-kimi',
     order: 16,
     label: () => t('nav'),
     locale: NS,
@@ -685,7 +685,7 @@ export function apply(ctx) {
   }, KimiSection))
   ctx.slots.inject('conversation.input.right', () => ctx.slots.register({
     name: 'conversation.input.right',
-    id: 'kimi-subscription-usage',
+    id: 'moonrail-kimi-usage',
     order: 16,
     locale: NS,
     inject: sessionId => ({

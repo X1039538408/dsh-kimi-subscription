@@ -85,7 +85,7 @@ test('plugin registers an isolated Kimi subscription group and loopback auth RPC
   assert.ok(retryPolicy.retryableCodes.includes('AUTH'))
 
   assert.equal(host.handled.length, 1)
-  assert.equal(host.handled[0].channel, '/kimi-subscription')
+  assert.equal(host.handled[0].channel, '/moonrail-kimi')
   assert.deepEqual(host.handled[0].options, { authority: 'loopback' })
   const status = await host.handled[0].handler('status', {}, new AbortController().signal)
   assert.deepEqual(status, {
@@ -94,8 +94,8 @@ test('plugin registers an isolated Kimi subscription group and loopback auth RPC
   })
 
   assert.deepEqual(host.searchProviders.map(provider => provider.id), [
-    'kimi-subscription',
-    'kimi-subscription-auto',
+    'moonrail-kimi',
+    'moonrail-kimi-auto',
   ])
   const preference = await host.handled[0].handler('preferences/status', {}, new AbortController().signal)
   assert.deepEqual(preference, { ok: true, value: { searchProvider: 'default', writable: true, codexDetected: false } })
@@ -119,7 +119,7 @@ test('the account channel is registered with the plugin’s own web context as i
   assert.equal(host.handled.length, 0)
   assert.equal(registrations.length, 1)
   assert.equal(registrations[0].owner, host.ctx)
-  assert.equal(registrations[0].channel, '/kimi-subscription')
+  assert.equal(registrations[0].channel, '/moonrail-kimi')
   assert.equal(typeof registrations[0].handler, 'function')
   assert.deepEqual(registrations[0].options, { authority: 'loopback' })
 })
@@ -132,11 +132,11 @@ test('plugin activates on DSH 0.1.7 settings, which has no register method', asy
     writable: true,
     configure(presentation, owner) { configured.push({ presentation, owner }) },
     async update(ns, patch) {
-      assert.equal(ns, 'kimi-subscription')
+      assert.equal(ns, 'moonrail-kimi')
       stored = patch.searchProvider
     },
   }
-  host.ctx.fiber = { entry: { options: { id: 'kimi-subscription' } } }
+  host.ctx.fiber = { entry: { options: { id: 'moonrail-kimi' } } }
   apply(host.ctx, { searchProvider: { get: () => stored } })
   const status = await host.handled[0].handler('status', {}, new AbortController().signal)
   assert.deepEqual(status, { ok: true, value: { authenticated: false, provider: PROVIDER } })
@@ -472,7 +472,7 @@ test('an international API key sends model, usage, and search requests to kimi.a
     const usage = await handler('usage', { force: true }, signal)
     assert.equal(usage.ok, true)
     assert.equal(usage.value.summary.used, 1)
-    const search = await host.searchProviders.find(provider => provider.id === 'kimi-subscription').search({ query: 'kimi' })
+    const search = await host.searchProviders.find(provider => provider.id === 'moonrail-kimi').search({ query: 'kimi' })
     assert.equal(search.sources.length, 1)
   } finally {
     recorder.restore()

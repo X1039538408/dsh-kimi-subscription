@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/assets/dsh-kimi-mascot.png" width="220" height="220" alt="DSH Kimi Subscription mascot: Moonlight Coder">
+<img src="icon-moonrail.svg" width="112" height="112" alt="Moonrail">
 
-# DSH Kimi Subscription
+# Moonrail for Kimi
 
 [简体中文](README.md) · **English**
 
@@ -12,8 +12,6 @@ Connect with a subscription API key or device sign-in.
 Use Kimi models, web search, and usage information inside DeepSeek Harness without a separate pay-as-you-go Open Platform key.
 
 [![CI](https://github.com/BaronCyrus/dsh-kimi-subscription/actions/workflows/ci.yml/badge.svg)](https://github.com/BaronCyrus/dsh-kimi-subscription/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/dsh-kimi-subscription?logo=npm&label=npm)](https://www.npmjs.com/package/dsh-kimi-subscription)
-[![Total npm downloads](https://img.shields.io/npm/dt/dsh-kimi-subscription?logo=npm&label=total%20downloads)](https://www.npmjs.com/package/dsh-kimi-subscription)
 [![MIT](https://img.shields.io/badge/license-MIT-111111.svg)](LICENSE)
 [![Star](https://img.shields.io/github/stars/BaronCyrus/dsh-kimi-subscription?style=flat&logo=github&label=Star)](https://github.com/BaronCyrus/dsh-kimi-subscription/stargazers)
 
@@ -25,12 +23,12 @@ Use Kimi models, web search, and usage information inside DeepSeek Harness witho
 
 | Capability | What it does |
 | --- | --- |
-| **Dedicated subscription models** | Adds a `Kimi subscription` group without replacing your existing `kimi-coding` or Open Platform configuration |
+| **Dedicated subscription models** | Adds a `Moonrail for Kimi` group without replacing your existing `kimi-coding` or Open Platform configuration |
 | **Two connection methods** | Accepts a Kimi Code subscription API key or device sign-in; OAuth supports automatic refresh |
 | **China and international sites** | Choose the site your membership belongs to when connecting, China (kimi.com) or International (kimi.ai); models, search, quota, and sign-in all use that site |
 | **Subscription web search** | Leaves existing search routing alone by default; optionally routes by model or uses Kimi search |
 | **Visible quota** | Shows usage, reset times, and reported booster balances in Settings, with a compact remaining-quota display beside the composer |
-| **Update checks in Settings** | Shows current and latest versions; supported npm installs can update directly, while local development installs receive separate guidance |
+| **Update checks in Settings** | Shows current and latest versions; updates are installed from the DSH plugin market |
 | **Clear credential boundaries** | DSH Host manages credentials without returning them through browser RPC; subscription failures do not silently switch to another paid model route |
 
 ## Install
@@ -39,34 +37,34 @@ You need **DeepSeek Harness** and an active **Kimi Code subscription**. For DSH 
 
 ### 1. Install the plugin
 
-This is a compatibility fork of [BaronCyrus's original project](https://github.com/BaronCyrus/dsh-kimi-subscription). On DSH 0.3, upgrade to **0.3.0-rc.2**, then install **Kimi Subscription 1.5.3** from the [plugin market](https://raw.githubusercontent.com/X1039538408/dsh-plugins/main/market.json) or enter `github:X1039538408/dsh-kimi-subscription#main` in Add plugin. Restart when prompted.
+This is an independent fork of [BaronCyrus's original project](https://github.com/BaronCyrus/dsh-kimi-subscription). On DSH 0.3, upgrade to **0.3.0-rc.2**, then install **Moonrail for Kimi 1.0.0** from the [plugin market](https://raw.githubusercontent.com/X1039538408/dsh-plugins/main/market.json) or enter `github:X1039538408/dsh-kimi-subscription#main` in Add plugin. Restart when prompted.
 
 ### 2. Connect your subscription
 
-Open **Settings → Kimi subscription**. Under **Kimi Code site**, choose the site where your membership is registered, China (kimi.com) or International (kimi.ai). Then enter a **subscription API key** created in the Kimi Code console, or follow the **device sign-in** flow. To change sites later, disconnect and connect again.
+Open **Settings → Moonrail for Kimi**. Under **Kimi Code site**, choose the site where your membership is registered, China (kimi.com) or International (kimi.ai). Then enter a **subscription API key** created in the Kimi Code console, or follow the **device sign-in** flow. To change sites later, disconnect and connect again.
 
 > A subscription API key is not a pay-as-you-go Kimi Open Platform key. Do not mix them, or post keys, device codes, or login callbacks in public issues.
 
 ### 3. Select a model
 
-Choose a model your subscription can use from the **Kimi subscription** group, then start a conversation or coding task. A model appearing in the list does not guarantee that your account has access to it.
+Choose a model your subscription can use from the **Moonrail for Kimi** group, then start a conversation or coding task. A model appearing in the list does not guarantee that your account has access to it.
 
 ## Daily use
 
-**Pick a model.** Switch models within `Kimi subscription`. When a plan-access message appears, choose a model your account can use. See [Models and subscription access](docs/guide.en.md#models-and-subscription-access).
+**Pick a model.** Switch models within `Moonrail for Kimi`. When a plan-access message appears, choose a model your account can use. See [Models and subscription access](docs/guide.en.md#models-and-subscription-access).
 
 **Check quota.** The composer can show a compact readout such as `5h 82%　7d 64%`; those numbers are examples, not an allowance promise. Open Settings for detailed usage, remaining percentages, resets, and booster information returned for your account.
 
-**Enable search deliberately.** Open **Settings → Kimi subscription → Web search**. The default is **Do not take over**; optionally select **Auto (route by model)** or **Always use Kimi search**. With the Codex subscription plugin installed, read [Search coexistence](docs/guide.en.md#web-search-and-codex-coexistence) first.
+**Enable search deliberately.** Open **Settings → Moonrail for Kimi → Web search**. The default is **Do not take over**; optionally select **Auto (route by model)** or **Always use Kimi search**. With the Codex subscription plugin installed, read [Search coexistence](docs/guide.en.md#web-search-and-codex-coexistence) first.
 
 ## Screenshots
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/b6d485b9-bbf4-49fe-972b-6b6bff4a0812" width="720" alt="Kimi subscription settings in DSH">
+  <img src="https://github.com/user-attachments/assets/b6d485b9-bbf4-49fe-972b-6b6bff4a0812" width="720" alt="Moonrail for Kimi settings in DSH">
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/90e68f0b-974b-4f19-a17d-5735773c3f98" width="800" alt="Compact Kimi subscription quota beside the DSH composer">
+  <img src="https://github.com/user-attachments/assets/90e68f0b-974b-4f19-a17d-5735773c3f98" width="800" alt="Compact Moonrail for Kimi quota beside the DSH composer">
 </p>
 
 Screenshots illustrate where features appear. Models, quota, and controls depend on your installed version and account.
@@ -79,9 +77,7 @@ Quick links: [Sign-in and credentials](docs/guide.en.md#sign-in-and-credentials)
 
 ## Update and uninstall
 
-> **Upgrading from 1.3.9 or earlier:** install `dsh-kimi-subscription@1.5.2` on the Plugins page instead of clicking **Update plugin** in the old settings card. The old button bypasses pnpm's release-age policy: if the version it installs is less than 24 hours old, the profile refuses every other plugin install until that version is 24 hours old. After the install and a restart, the button is the fixed one, and later updates can use it.
-
-**Update:** open **Settings → Kimi subscription → Update plugin**. It installs the exact version into the `desktop` profile with DSH's bundled pnpm and reads the version back from `package.json`, so a command that installed nothing never reads as success. The install keeps pnpm's release-age policy instead of overriding it: by default pnpm installs the version at once and records it in the profile's `minimumReleaseAgeExclude`; under a stricter pnpm policy the button says when the update can run. Manual recovery steps are in [Updates and cleanup](docs/guide.en.md#updates-and-cleanup).
+**Update.** Update Moonrail for Kimi from the DSH plugin market, then restart when prompted.
 
 A local `link:` development install cannot use that button; pull, test, and rebuild its checkout instead of replacing the development link with an install command. The desktop app owns its `desktop` profile exclusively and the CLI refuses `dsh plugin --profile desktop …` (`profile "desktop" is managed exclusively by the Electron application`); `dsh plugin --profile <name> …` applies to non-desktop profiles only.
 
@@ -93,7 +89,7 @@ Manually restart the desktop application after installation, updates, or removal
 
 **Signed in, but one model does not work?** The catalog is not filtered by your subscription tier. Model-access rejections and invalid credentials need different checks; see [Troubleshooting](docs/guide.en.md#troubleshooting).
 
-**No quota readout?** Check that a Kimi subscription model is selected, then refresh usage in Settings. Missing usage data should not be interpreted as a zero balance.
+**No quota readout?** Check that a Moonrail for Kimi model is selected, then refresh usage in Settings. Missing usage data should not be interpreted as a zero balance.
 
 **Still seeing the old UI?** Quit the desktop application completely and open it again. A page refresh alone does not reload the Host adapter.
 
@@ -103,12 +99,12 @@ This is a community plugin, not affiliated with or endorsed by DeepSeek or Moons
 
 Credentials stay Host-side; the browser receives only necessary status and usage information. Model requests still go to the relevant Kimi service: keeping credentials out of browser responses does not mean inference is offline. See [SECURITY.md](SECURITY.md).
 
-Use [Issues](https://github.com/BaronCyrus/dsh-kimi-subscription/issues) for ordinary bugs and [private vulnerability reporting](https://github.com/BaronCyrus/dsh-kimi-subscription/security/advisories/new) for security issues. Never publish credentials or raw account responses.
+Use [Issues](https://github.com/X1039538408/dsh-kimi-subscription/issues) for ordinary bugs and [private vulnerability reporting](https://github.com/X1039538408/dsh-kimi-subscription/security/advisories/new) for security issues. Never publish credentials or raw account responses.
 
 ## Local development
 
 ```sh
-git clone https://github.com/BaronCyrus/dsh-kimi-subscription.git
+git clone https://github.com/X1039538408/dsh-kimi-subscription.git
 cd dsh-kimi-subscription
 pnpm install --frozen-lockfile
 pnpm run check

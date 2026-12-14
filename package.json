@@ -1,20 +1,21 @@
 {
-  "name": "dsh-kimi-subscription",
-  "version": "1.5.3",
+  "name": "dsh-moonrail-kimi",
+  "version": "1.0.0",
   "packageManager": "pnpm@10.32.1",
-  "description": "Use a Kimi Code membership in DeepSeek Harness through a dedicated Kimi subscription model route",
+  "description": "Moonrail for Kimi: Kimi Code models, quota and web search in DeepSeek Harness",
   "type": "module",
   "main": "./lib/index.js",
-  "icon": "./icon-subscription.webp",
+  "icon": "./icon-moonrail.svg",
   "exports": {
     ".": "./lib/index.js",
     "./client": "./lib/client.js",
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./package.json": "./package.json",
-    "./locale/*.json": "./locale/*.json"
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon-moonrail.svg"
   },
   "files": [
-    "icon-subscription.webp",
+    "icon-moonrail.svg",
     "lib/*.js",
     "locale/*.json",
     "cordis.patch.yml",
@@ -76,9 +77,6 @@
     "url": "https://github.com/X1039538408/dsh-kimi-subscription/issues"
   },
   "homepage": "https://github.com/X1039538408/dsh-kimi-subscription#readme",
-  "publishConfig": {
-    "access": "public"
-  },
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
     "dsh": ">=0.1.1-rc.2 <0.3.0-0 || 0.3.0-rc.2"
@@ -139,5 +137,6 @@
     "react": "18.3.1",
     "semver": "7.7.4",
     "tsdown": "0.22.2"
-  }
+  },
+  "private": true
 }

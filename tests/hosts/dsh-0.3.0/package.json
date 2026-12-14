@@ -1,5 +1,5 @@
 {
-  "name": "dsh-kimi-subscription-host-dsh-0.3.0",
+  "name": "dsh-moonrail-kimi-host-dsh-0.3.0",
   "private": true,
   "description": "DeepSeek Harness 0.3.0-rc.2 host packages for the offline test suite",
   "type": "module",

@@ -1,4 +1,4 @@
-# Kimi subscription user guide
+# Moonrail for Kimi user guide
 
 [Project home](../README.en.md) · [简体中文](guide.zh-CN.md) · **English**
 
@@ -6,14 +6,14 @@ This guide expands installation, access, search, and troubleshooting details. St
 
 ## Installation and compatibility
 
-The compatibility build `dsh-kimi-subscription@1.5.3` supports DSH 0.3.0-rc.2, not rc.1. See [compatibility.json](../compatibility.json) for the declared range.
+The compatibility build `dsh-moonrail-kimi@1.0.0` supports DSH 0.3.0-rc.2, not rc.1. See [compatibility.json](../compatibility.json) for the declared range.
 
-Add the [market source](https://raw.githubusercontent.com/X1039538408/dsh-plugins/main/market.json) and install **Kimi Subscription**, or enter `github:X1039538408/dsh-kimi-subscription#main` in Add plugin. Restart when prompted. The [upstream npm package](https://www.npmjs.com/package/dsh-kimi-subscription) is a separate distribution.
+Add the [market source](https://raw.githubusercontent.com/X1039538408/dsh-plugins/main/market.json) and install **Moonrail for Kimi**, or enter `github:X1039538408/dsh-kimi-subscription#main` in Add plugin. Restart when prompted. The [upstream npm package](https://www.npmjs.com/package/dsh-kimi-subscription) is a separate distribution.
 
 
 ## Sign-in and credentials
 
-In **Settings → Kimi subscription**, choose the site first, then a Kimi Code subscription API key or device sign-in. Create the former in the Kimi Code console; complete the latter through the official authorization flow shown in the UI.
+In **Settings → Moonrail for Kimi**, choose the site first, then a Kimi Code subscription API key or device sign-in. Create the former in the Kimi Code console; complete the latter through the official authorization flow shown in the UI.
 
 Kimi Code runs two sites; choose the one where your membership is registered. The China site serves subscriptions at `https://api.kimi.com/coding` and signs in through `https://auth.kimi.com`; the international site uses `https://api.kimi.ai/coding` and `https://auth.kimi.ai`. The [Kimi Code documentation](https://www.kimi.com/code/docs/kimi-code/models.html) lists both API hosts, and the region settings of the official [kimi-code](https://github.com/MoonshotAI/kimi-code) client list both authorization servers.
 
@@ -50,7 +50,7 @@ Settings reads Kimi Code `/coding/v1/usages` on the connected site and presents 
 
 ## Web search and Codex coexistence
 
-A DSH runtime has one effective global search-provider slot. Selecting a chat model does not necessarily select a search provider. This plugin registers `kimi-subscription` and `kimi-subscription-auto`, using Kimi Code `/coding/v1/search` on the connected site.
+A DSH runtime has one effective global search-provider slot. Selecting a chat model does not necessarily select a search provider. This plugin registers `moonrail-kimi` and `moonrail-kimi-auto`, using Kimi Code `/coding/v1/search` on the connected site.
 
 | Setting | Behavior managed by this plugin |
 | --- | --- |
@@ -78,34 +78,21 @@ The intended composed route sends Kimi models to Kimi search, Codex models to th
 
 **K2.7 Code Highspeed reports `does not support reasoning effort`.** This model takes no thinking effort, and the model picker shows no Effort row for it. If a conversation picked a level for it earlier, pick another model in the model picker and then K2.7 Code Highspeed again: picking a model in the list sends no effort level.
 
-**No quota badge.** Select a model from `Kimi subscription`, then refresh usage in Settings. Share only a sanitized error, never the raw account response.
+**No quota badge.** Select a model from `Moonrail for Kimi`, then refresh usage in Settings. Share only a sanitized error, never the raw account response.
 
 **Unexpected search provider.** Check the Kimi search option, the Codex plugin if installed, and the marked block in the relevant profile. Do not remove the entire `cordis.patch.yml` to undo one search setting.
 
 ## Updates and cleanup
 
-> **Upgrading from 1.3.9 or earlier:** install `dsh-kimi-subscription@1.5.2` on the Plugins page instead of clicking **Update plugin** in the old settings card. The old button bypasses pnpm's release-age policy: if the version it installs is less than 24 hours old, the profile refuses every other plugin install until that version is 24 hours old. After the install and a restart, the button is the fixed one, and later updates can use it.
-
-**Update.** Prefer **Settings → Kimi subscription → Update plugin** in the desktop app: it installs the exact version into the `desktop` profile with DSH's bundled pnpm and reads the version back from `package.json`, so a command that installed nothing never reads as success. The install keeps pnpm's release-age policy instead of overriding it: by default pnpm installs the version at once and records it in the profile's `minimumReleaseAgeExclude`; under a stricter pnpm policy the button says when the update can run. Local `link:` development installs cannot use that button; pull, test, and rebuild the checkout instead.
-
-The desktop app owns its `desktop` profile exclusively, and `dsh plugin --profile desktop …` is refused by the CLI with `profile "desktop" is managed exclusively by the Electron application`, so do not reach for the CLI. On an older version whose button fails, run this manually (pnpm ≥ 11):
-
-```sh
-cd "$HOME/.dsh/profiles/desktop"    # Windows: cd "$env:USERPROFILE\.dsh\profiles\desktop"
-pnpm add --save-exact dsh-kimi-subscription@1.5.2
-```
-
-Do not add `--config.minimumReleaseAge=0`. With an exact version pnpm records the exception itself; the override leaves a lockfile entry that makes every later plugin install in the profile fail until the version is 24 hours old.
-
-Then quit the desktop app completely and start it again. A successful update shows the target version in that profile's `package.json` while its `dsh.profile.bundles` entry stays unchanged.
+**Update.** Update Moonrail for Kimi from the DSH plugin market, then restart when prompted.
 
 **Uninstall.** Switch search to **Do not take over** first, then use **Uninstall** for this plugin on the app's **Plugins** page.
 
 If already removed, delete only the following markers and the block between them from the owning profile's `cordis.patch.yml`:
 
 ```text
-# >>> dsh-kimi-subscription: web search provider
-# <<< dsh-kimi-subscription: web search provider
+# >>> dsh-moonrail-kimi: web search provider
+# <<< dsh-moonrail-kimi: web search provider
 ```
 
 The default path is `~/.dsh/profiles/<profile>/cordis.patch.yml`; honor `DSH_HOME` when set. Back up the file and retain all unrelated entries. If no YAML entries remain, leave a valid empty list `[]`. Do not delete the whole profile or clear unrelated plugins and credentials.
@@ -113,7 +100,7 @@ The default path is `~/.dsh/profiles/<profile>/cordis.patch.yml`; honor `DSH_HOM
 ## Local development
 
 ```sh
-git clone https://github.com/BaronCyrus/dsh-kimi-subscription.git
+git clone https://github.com/X1039538408/dsh-kimi-subscription.git
 cd dsh-kimi-subscription
 pnpm install --frozen-lockfile
 pnpm run check

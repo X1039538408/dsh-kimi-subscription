@@ -3,8 +3,8 @@ import { join } from 'node:path'
 
 export const SEARCH_PATCH_FILE = 'cordis.patch.yml'
 
-const BLOCK_BEGIN = '# >>> dsh-kimi-subscription: web search provider'
-const BLOCK_END = '# <<< dsh-kimi-subscription: web search provider'
+const BLOCK_BEGIN = '# >>> dsh-moonrail-kimi: web search provider'
+const BLOCK_END = '# <<< dsh-moonrail-kimi: web search provider'
 const EMPTY_LIST = /^\[\]\s*$/u
 const LIST_ITEM = /^- /u
 

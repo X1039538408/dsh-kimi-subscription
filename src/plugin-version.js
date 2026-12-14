@@ -7,8 +7,9 @@ import { fileURLToPath } from 'node:url'
 
 import { ambientFetch, waitForSharedRequest } from './shared-request.js'
 
-export const PACKAGE_NAME = 'dsh-kimi-subscription'
+export const PACKAGE_NAME = 'dsh-moonrail-kimi'
 export const NPM_REGISTRY_LATEST_URL = `https://registry.npmjs.org/${PACKAGE_NAME}/latest`
+export const MOONRAIL_MARKET_URL = 'https://raw.githubusercontent.com/X1039538408/dsh-plugins/main/market.json'
 export const DEFAULT_VERSION_TTL_MS = 5 * 60_000
 export const DEFAULT_VERSION_TIMEOUT_MS = 10_000
 export const DEFAULT_UPDATE_TIMEOUT_MS = 180_000
@@ -286,7 +287,10 @@ export function createKimiPluginManager({
     if (!response.ok) throw new Error('Kimi plugin version check failed')
     let version
     try {
-      version = (await response.json())?.version
+      const payload = await response.json()
+      version = registryUrl === MOONRAIL_MARKET_URL
+        ? payload.plugins.find(plugin => plugin?.name === PACKAGE_NAME)?.versions?.[0]?.version
+        : payload?.version
     } catch {
       version = undefined
     }
@@ -311,7 +315,9 @@ export function createKimiPluginManager({
       current,
       latest,
       updateAvailable: compareSemver(latest, current) === 1,
-      install,
+      install: registryUrl === MOONRAIL_MARKET_URL && install.kind === 'npm'
+        ? { ...install, kind: 'unknown' }
+        : install,
       fetchedAt: now(),
     }
   }
@@ -341,6 +347,7 @@ export function createKimiPluginManager({
 
     async update({ signal } = {}) {
       signal?.throwIfAborted()
+      if (registryUrl === MOONRAIL_MARKET_URL) throw new Error('Update Moonrail from the DSH plugin market')
       if (updating) throw new Error('Kimi plugin update is already running')
       updating = true
       try {

@@ -142,7 +142,7 @@ test('auto provider routes by initiating model provider', async () => {
   })
   assert.equal(auto.id, KIMI_AUTO_SEARCH_PROVIDER_ID)
 
-  modelProvider = 'kimi-subscription'
+  modelProvider = 'moonrail-kimi'
   await auto.search({ query: 'a' })
   modelProvider = 'openai-codex'
   await auto.search({ query: 'b' })

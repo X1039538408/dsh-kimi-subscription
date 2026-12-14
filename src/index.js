@@ -19,7 +19,7 @@ import {
 } from './kimi-search.js'
 import { createKimiRpcHandler, KimiLoginCoordinator } from './login-coordinator.js'
 import { createKimiSubscriptionProvider, createModels } from './pi-ai-runtime.js'
-import { createKimiPluginManager, findInstall } from './plugin-version.js'
+import { createKimiPluginManager, findInstall, MOONRAIL_MARKET_URL } from './plugin-version.js'
 import { createKimiSearchComposition } from './search-composition.js'
 import {
   Config,
@@ -32,7 +32,7 @@ import {
 } from './search-settings.js'
 import { createKimiUsageReader, KIMI_USAGE_URL, parseKimiUsage } from './usage.js'
 
-export const name = 'kimi-subscription'
+export const name = 'moonrail-kimi'
 export const inject = ['llm', 'credentials', 'connection', 'attachments', 'web', 'settings', 'loader']
 export { Config, SETTINGS_NAMESPACE, SEARCH_PROVIDER_FIELD, SEARCH_PROVIDER_DEFAULT, SEARCH_PROVIDER_AUTO, SEARCH_PROVIDER_KIMI }
 
@@ -93,7 +93,7 @@ export function apply(ctx, config) {
       mode: 'normal',
       maxRetries: 5,
       retryableCodes: ['EMPTY_RESPONSE', 'RATE_LIMIT', 'SERVER', 'TIMEOUT', 'TRANSPORT', 'AUTH'],
-    }, 'kimi-subscription.retryPolicy'),
+    }, 'moonrail-kimi.retryPolicy'),
   })
   const profiles = new Map([[PROVIDER, profile]])
   const adapter = new PiAiAdapter({
@@ -121,7 +121,7 @@ export function apply(ctx, config) {
 
   const auth = createKimiAuthService(authModels, store)
   const usageReader = createKimiUsageReader({ getAuth: () => authModels.getAuth(PROVIDER) })
-  const pluginManager = createKimiPluginManager()
+  const pluginManager = createKimiPluginManager({ registryUrl: MOONRAIL_MARKET_URL })
   const coordinator = new KimiLoginCoordinator(auth)
 
   const settings = createSearchSettings(ctx, config)
@@ -146,7 +146,7 @@ export function apply(ctx, config) {
   // providers are registered. Instead, route through the web row's BASE
   // config: write this plugin's marked patch block into the owning profile's
   // cordis.patch.yml (the boot layer hot-applies it), so the Codex auto
-  // router falls back to kimi-subscription-auto for non-Codex models.
+  // router falls back to moonrail-kimi-auto for non-Codex models.
   const codexManagesSearch = () => ctx.web.searchProviders?.has(CODEX_AUTO_SEARCH_PROVIDER_ID) === true
   const searchSwitcher = createKimiSearchProviderSwitcher(ctx.loader, {
     isForeignManaged: codexManagesSearch,
@@ -191,7 +191,7 @@ export function apply(ctx, config) {
     }
     select(settings.get())
     return settings.watch(select)
-  }, 'kimi-subscription: search provider selection')
+  }, 'moonrail-kimi: search provider selection')
 
   const handler = createKimiRpcHandler(coordinator, { usageReader, pluginManager, searchPreference })
   // The account channel is a route on the DSH web server. The official
@@ -199,7 +199,7 @@ export function apply(ctx, config) {
   // plugin) can start before it listens. Open the channel once it exists and
   // again whenever it restarts; a host without one has no page to serve.
   ctx.inject(['webServer'], webCtx => {
-    webCtx.effect(() => openAccountChannel(webCtx, CHANNEL, handler), 'kimi-subscription: loopback account RPC')
+    webCtx.effect(() => openAccountChannel(webCtx, CHANNEL, handler), 'moonrail-kimi: loopback account RPC')
   })
 }
 

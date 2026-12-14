@@ -1,4 +1,4 @@
-export const PROVIDER = 'kimi-subscription'
-export const DISPLAY_NAME = 'Kimi subscription'
-export const CHANNEL = '/kimi-subscription'
-export const CREDENTIAL_NAME = 'KIMI_CODE_SUBSCRIPTION_CREDENTIAL'
+export const PROVIDER = 'moonrail-kimi'
+export const DISPLAY_NAME = 'Moonrail for Kimi'
+export const CHANNEL = '/moonrail-kimi'
+export const CREDENTIAL_NAME = 'MOONRAIL_KIMI_CODE_CREDENTIAL'

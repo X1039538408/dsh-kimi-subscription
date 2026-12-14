@@ -9,6 +9,7 @@ import { createKimiRpcHandler } from '../src/login-coordinator.js'
 import {
   compareSemver,
   createKimiPluginManager,
+  MOONRAIL_MARKET_URL,
   NPM_REGISTRY_LATEST_URL,
   PACKAGE_NAME,
   parseSemver,
@@ -118,6 +119,30 @@ test('version read combines own manifest, registry latest, and the owning npm pr
   assert.equal(requests, 2)
 })
 
+test('Moonrail checks its own market entry and never attempts an npm update', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'moonrail-version-market-'))
+  const ownPackageJsonUrl = await npmInstall(root, '1.0.0')
+  const manager = createKimiPluginManager({
+    env: { DSH_HOME: root },
+    ownPackageJsonUrl,
+    registryUrl: MOONRAIL_MARKET_URL,
+    fetchImpl: async (url, init) => {
+      assert.equal(url, MOONRAIL_MARKET_URL)
+      assert.equal(init.redirect, 'error')
+      return { ok: true, async json() { return { plugins: [
+        { name: 'dsh-kimi-subscription', versions: [{ version: '9.0.0' }] },
+        { name: PACKAGE_NAME, versions: [{ version: '1.1.0' }] },
+      ] } } }
+    },
+    runCommand: () => assert.fail('market builds must not run npm updates'),
+  })
+  const value = await manager.read()
+  assert.equal(value.latest, '1.1.0')
+  assert.equal(value.updateAvailable, true)
+  assert.notEqual(value.install.kind, 'npm')
+  await assert.rejects(manager.update(), /DSH plugin market/u)
+})
+
 test('registry failures and malformed payloads surface one sanitized error', async () => {
   const root = await mkdtemp(join(tmpdir(), 'kimi-version-down-'))
   const ownPackageJsonUrl = await npmInstall(root)
@@ -196,14 +221,14 @@ const installRecorder = async ({ args, cwd }) => {
 
 /** pnpm 11.28.5 accepting an exact version younger than its default release age, as captured on 2026-10-17. */
 const ACCEPTED_EARLY = `Added 1 entry to minimumReleaseAgeExclude in pnpm-workspace.yaml (set minimumReleaseAgeStrict to true to gate these updates with a prompt):
-  dsh-kimi-subscription@1.3.9`
+  dsh-moonrail-kimi@1.3.9`
 /** The same request refused under an explicit `minimumReleaseAge: 1440`; pnpm exits 1 and keeps 1.3.8. */
 const TOO_NEW = `[ERR_PNPM_NO_MATURE_MATCHING_VERSION] 1 version does not meet the minimumReleaseAge constraint:
-  dsh-kimi-subscription@1.3.9 was published at 2026-10-17T10:35:58.769Z, within the minimumReleaseAge cutoff (2026-10-16T10:50:38.464Z)`
+  dsh-moonrail-kimi@1.3.9 was published at 2026-10-17T10:35:58.769Z, within the minimumReleaseAge cutoff (2026-10-16T10:50:38.464Z)`
 /** The lockfile check refusing an unrelated install after the old override installed 1.3.9. */
 const LOCKFILE_VIOLATION = `✗ Lockfile failed supply-chain policy check (1 entry in 2s)
 [ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION] 1 lockfile entries failed verification:
-  dsh-kimi-subscription@1.3.9 was published at 2026-10-17T10:34:58.000Z, within the minimumReleaseAge cutoff (2026-10-16T10:50:41.779Z)`
+  dsh-moonrail-kimi@1.3.9 was published at 2026-10-17T10:34:58.000Z, within the minimumReleaseAge cutoff (2026-10-16T10:50:41.779Z)`
 
 test('update installs the exact version into the owning profile, pinned and under the profile\'s release-age policy', async () => {
   const root = await mkdtemp(join(tmpdir(), 'kimi-version-update-'))
@@ -290,7 +315,7 @@ test('a release-age refusal says when pnpm will accept the youngest refused vers
   const several = [
     '[ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION] 3 lockfile entries failed verification:',
     entry('dsh-packycode-api@1.3.2', '2026-10-16T19:15:26.000Z'),
-    entry('\u001b[1mdsh-kimi-subscription@1.3.9\u001b[22m', '2026-10-17T10:34:58.000Z'),
+    entry('\u001b[1mdsh-moonrail-kimi@1.3.9\u001b[22m', '2026-10-17T10:34:58.000Z'),
     entry('dsh-chat-manager@1.5.13', '2026-10-16T14:05:23.291Z'),
   ].join('\n')
   assert.deepEqual(releaseAgeRefusal(`\u001b[31m${several}\u001b[39m`, Date.parse('2026-10-17T10:50:41.779Z')),
@@ -298,7 +323,7 @@ test('a release-age refusal says when pnpm will accept the youngest refused vers
   assert.deepEqual(releaseAgeRefusal('[ERR_PNPM_NO_MATURE_MATCHING_VERSION] something unparseable', finishedAt), {})
   // An accepted early version is not a refusal, although pnpm names the policy.
   assert.equal(releaseAgeRefusal(ACCEPTED_EARLY, finishedAt), undefined)
-  assert.equal(releaseAgeRefusal('ERR_PNPM_FETCH_404 GET https://registry.npmjs.org/dsh-kimi-subscription: Not Found', finishedAt), undefined)
+  assert.equal(releaseAgeRefusal('ERR_PNPM_FETCH_404 GET https://registry.npmjs.org/dsh-moonrail-kimi: Not Found', finishedAt), undefined)
   assert.equal(releaseAgeRefusal(undefined, finishedAt), undefined)
 })
 

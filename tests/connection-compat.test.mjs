@@ -123,7 +123,7 @@ async function compose(patches, { host = '0.2.1', webServer = true, legacy = fal
   // Keep real package names so the patch name guard would be exercised.
   const originalImport = loader.import.bind(loader)
   loader.import = name => name === '@deepseek-ai/dsh-client-connection' ? Promise.resolve(connection)
-    : name === 'dsh-kimi-subscription' ? Promise.resolve(fullPlugin ? kimiPlugin : consumer) : originalImport(name)
+    : name === 'dsh-moonrail-kimi' ? Promise.resolve(fullPlugin ? kimiPlugin : consumer) : originalImport(name)
   // Cordis loader 1.0.5 writes a failed entry's `disabled` flag back onto the row
   // object. Clone so one negative case cannot disable the shared bundle next.
   const patched = applyEntryPatches(officialRows(host), structuredClone(patches), message => assert.fail(message))
@@ -154,12 +154,12 @@ async function compose(patches, { host = '0.2.1', webServer = true, legacy = fal
 
 async function mount(patches, options) {
   const host = await compose(patches, options)
-  if (stateOf(host.loader, 'kimi-subscription') === ACTIVE) return host
+  if (stateOf(host.loader, 'moonrail-kimi') === ACTIVE) return host
   // Loader 1.0.5 records the injection failure on the fiber instead of rejecting await().
   const errors = [...host.loader.entries()].map(entry => entry.fiber?._error).filter(error => error instanceof Error)
-  const state = stateOf(host.loader, 'kimi-subscription')
+  const state = stateOf(host.loader, 'moonrail-kimi')
   await host.close()
-  throw errors.at(-1) ?? new Error(`kimi-subscription did not activate (state ${state})`)
+  throw errors.at(-1) ?? new Error(`moonrail-kimi did not activate (state ${state})`)
 }
 
 async function withHome(run) {
@@ -186,7 +186,7 @@ async function assertRejectsUnauthenticated(routes) {
 }
 
 test('shipped bundle inserts the plugin row and patches no official row', () => {
-  assert.deepEqual(bundle, [{ insert: [{ id: 'kimi-subscription', name: 'dsh-kimi-subscription' }] }])
+  assert.deepEqual(bundle, [{ insert: [{ id: 'moonrail-kimi', name: 'dsh-moonrail-kimi' }] }])
 })
 
 test('1.3.8 row patch keeps DSH 0.2.1 Connection waiting for webRuntime', async () => {
@@ -196,7 +196,7 @@ test('1.3.8 row patch keeps DSH 0.2.1 Connection waiting for webRuntime', async 
     // This is the desktop boot failure: "connection (required)  webRuntime".
     assert.notEqual(stateOf(host.loader, 'connection'), ACTIVE)
     assert.equal(entryOf(host.loader, 'connection').fiber._error, undefined)
-    assert.notEqual(stateOf(host.loader, 'kimi-subscription'), ACTIVE)
+    assert.notEqual(stateOf(host.loader, 'moonrail-kimi'), ACTIVE)
     assert.equal(host.routes.has(CHANNEL), false)
   } finally {
     await host.close()
@@ -238,7 +238,7 @@ for (const version of Object.keys(STARTUP_SERVICE)) {
         assert.deepEqual(row.config, { trustedHosts: { __jsExpr: `ctx.${startup}.trustedHosts` } })
         assert.deepEqual([...host.routes.keys()], [CHANNEL])
         await assertRejectsUnauthenticated(host.routes)
-        await removeEntry(host.loader, 'kimi-subscription')
+        await removeEntry(host.loader, 'moonrail-kimi')
         assert.equal(host.routes.size, 0)
       } finally {
         await host.close()
@@ -260,7 +260,7 @@ test('account channel opens once the web server starts after the plugin, and aga
       await host.stopWebServer()
       assert.equal(host.routes.size, 0)
       await host.startWebServer()
-      assert.equal(stateOf(host.loader, 'kimi-subscription'), ACTIVE)
+      assert.equal(stateOf(host.loader, 'moonrail-kimi'), ACTIVE)
       assert.deepEqual([...host.routes.keys()], [CHANNEL])
       // The channel is on the running server, and nothing stayed on the stopped one.
       assert.deepEqual(host.servers.map(routes => routes.size), [0, 1])

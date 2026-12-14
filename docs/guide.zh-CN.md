@@ -1,4 +1,4 @@
-# Kimi 订阅使用指南
+# 月轨 · Kimi 订阅使用指南
 
 [返回项目首页](../README.md) · **简体中文** · [English](guide.en.md)
 
@@ -6,14 +6,14 @@
 
 ## 安装与兼容性
 
-兼容版 `dsh-kimi-subscription@1.5.3` 支持 DSH 0.3.0-rc.2，不支持 rc.1。兼容范围见 [compatibility.json](../compatibility.json)。
+兼容版 `dsh-moonrail-kimi@1.0.0` 支持 DSH 0.3.0-rc.2，不支持 rc.1。兼容范围见 [compatibility.json](../compatibility.json)。
 
-在 DSH 的插件市场中添加[市场源](https://raw.githubusercontent.com/X1039538408/dsh-plugins/main/market.json)，安装 **Kimi 订阅**。也可在「添加插件」中输入 `github:X1039538408/dsh-kimi-subscription#main`。安装后按 DSH 提示重启。上游 [npm 版](https://www.npmjs.com/package/dsh-kimi-subscription)不等同于本兼容版。
+在 DSH 的插件市场中添加[市场源](https://raw.githubusercontent.com/X1039538408/dsh-plugins/main/market.json)，安装 **月轨 · Kimi 订阅**。也可在「添加插件」中输入 `github:X1039538408/dsh-kimi-subscription#main`。安装后按 DSH 提示重启。上游 [npm 版](https://www.npmjs.com/package/dsh-kimi-subscription)不等同于本兼容版。
 
 
 ## 登录与凭据
 
-在 **设置 → Kimi 订阅** 中，先选服务站点，再选择 Kimi Code 订阅 API Key 或设备登录。前者应来自 Kimi Code 控制台，后者按页面提示完成官方授权。
+在 **设置 → 月轨 · Kimi 订阅** 中，先选服务站点，再选择 Kimi Code 订阅 API Key 或设备登录。前者应来自 Kimi Code 控制台，后者按页面提示完成官方授权。
 
 Kimi Code 有两个站点，会员开在哪个站点就选哪个。国内站的订阅服务在 `https://api.kimi.com/coding`，账号登录走 `https://auth.kimi.com`；国际站分别是 `https://api.kimi.ai/coding` 和 `https://auth.kimi.ai`。两站的 API 地址见 [Kimi Code 文档](https://www.kimi.com/code/docs/kimi-code/models.html)，授权服务器见官方客户端 [kimi-code](https://github.com/MoonshotAI/kimi-code) 的地区配置。
 
@@ -50,7 +50,7 @@ Kimi 开放平台的 [定价页](https://platform.kimi.com/docs/pricing/chat) �
 
 ## 网页搜索与 Codex 共存
 
-DSH 同一运行环境中只有一个生效的全局搜索提供方槽位；选择聊天模型本身不一定改变搜索来源。本插件注册 `kimi-subscription` 和 `kimi-subscription-auto` 两个搜索提供方，使用连接所在站点的 Kimi Code `/coding/v1/search`。
+DSH 同一运行环境中只有一个生效的全局搜索提供方槽位；选择聊天模型本身不一定改变搜索来源。本插件注册 `moonrail-kimi` 和 `moonrail-kimi-auto` 两个搜索提供方，使用连接所在站点的 Kimi Code `/coding/v1/search`。
 
 | 设置 | 本插件的行为 |
 | --- | --- |
@@ -78,34 +78,21 @@ DSH 同一运行环境中只有一个生效的全局搜索提供方槽位；选�
 
 **K2.7 Code Highspeed 报 `does not support reasoning effort`。** 这个模型不能调整思考程度，模型选择器里也没有它的「推理等级」。旧会话里给它选过推理等级的，在模型选择器里先换成别的模型，再换回 K2.7 Code Highspeed；从列表里选模型不会带上推理等级。
 
-**没有额度徽章。** 确认选择的是 `Kimi subscription` 分组，然后到设置页手动刷新用量。记录脱敏后的错误，不要提交原始账号响应。
+**没有额度徽章。** 确认选择的是 `Moonrail for Kimi` 分组，然后到设置页手动刷新用量。记录脱敏后的错误，不要提交原始账号响应。
 
 **搜索来源不符合预期。** 检查 Kimi 搜索选项、是否同时安装 Codex 插件，以及目标 profile 中本插件的标记块。不要删除整个 `cordis.patch.yml` 来恢复一个搜索设置。
 
 ## 更新与清理
 
-> **从 1.3.9 或更早版本升级：** 请在插件页填写 `dsh-kimi-subscription@1.5.2` 安装，不要点旧版设置页里的「更新插件」。旧按钮安装时会绕过 pnpm 的发布冷却期：装到的版本如果发布还不满 24 小时，这个 profile 在它满 24 小时之前就装不了其他插件。装好并重启后，按钮就换成了修好的版本，以后直接点即可。
-
-**更新。** 首选桌面应用 **设置 → Kimi 订阅 → 更新插件**：它会在 `desktop` profile 目录中用 DSH 自带的 pnpm 安装精确版本，并读回 `package.json` 确认版本真的落地，因此不会把「命令退出码为 0」当成更新成功。安装遵守 pnpm 的发布冷却策略，不会绕过它：默认情况下 pnpm 会直接装上新版本，并把它记进 profile 的 `minimumReleaseAgeExclude`；如果给 pnpm 配了更严格的策略，按钮会提示什么时候可以更新。本地 `link:` 开发安装不适用该按钮，应在对应 checkout 拉取代码、测试并重新构建。
-
-`desktop` profile 由 Electron 应用独占，`dsh plugin --profile desktop …` 会被 CLI 直接拒绝（`profile "desktop" is managed exclusively by the Electron application`），所以桌面版不要走 CLI。若你所在版本较旧、按钮报错，可在终端手动执行（pnpm 需 ≥ 11）：
-
-```sh
-cd "$HOME/.dsh/profiles/desktop"    # Windows: cd "$env:USERPROFILE\.dsh\profiles\desktop"
-pnpm add --save-exact dsh-kimi-subscription@1.5.2
-```
-
-不要加 `--config.minimumReleaseAge=0`。安装精确版本时 pnpm 会自己记下例外；加了这个参数，lockfile 里会留下一条 pnpm 之后不认的记录，在该版本发布满 24 小时之前，这个 profile 里再装任何插件都会失败。
-
-然后完全退出并重启桌面版。更新成功后该 profile 的 `package.json` 里依赖应变为目标版本，`dsh.profile.bundles` 条目保持不变。
+**更新。** 在 DSH 插件市场打开「月轨 · Kimi 订阅」并更新，按应用提示重启。
 
 **卸载。** 建议先将网页搜索切回「不接管」，再在桌面应用的**插件**页中对本插件执行**卸载**。
 
 若插件已经卸载，只删除所属 profile 的 `cordis.patch.yml` 中以下两条标记及其之间的内容：
 
 ```text
-# >>> dsh-kimi-subscription: web search provider
-# <<< dsh-kimi-subscription: web search provider
+# >>> dsh-moonrail-kimi: web search provider
+# <<< dsh-moonrail-kimi: web search provider
 ```
 
 默认位置是 `~/.dsh/profiles/<profile>/cordis.patch.yml`；设置了 `DSH_HOME` 时以该目录为准。编辑前保留备份，保留其他配置；如果没有其他 YAML 条目，应保留合法的空列表 `[]`。不要删除整个 profile，也不要顺手清理其他插件或凭据。
@@ -113,7 +100,7 @@ pnpm add --save-exact dsh-kimi-subscription@1.5.2
 ## 本地开发
 
 ```sh
-git clone https://github.com/BaronCyrus/dsh-kimi-subscription.git
+git clone https://github.com/X1039538408/dsh-kimi-subscription.git
 cd dsh-kimi-subscription
 pnpm install --frozen-lockfile
 pnpm run check

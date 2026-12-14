@@ -7,8 +7,8 @@ import { authorizationHeader } from './usage.js'
 
 /** The mainland-China endpoint; a credential's region picks the one it searches. */
 export const KIMI_SEARCH_URL = kimiRegionSite(DEFAULT_KIMI_REGION).searchUrl
-export const KIMI_SEARCH_PROVIDER_ID = 'kimi-subscription'
-export const KIMI_AUTO_SEARCH_PROVIDER_ID = 'kimi-subscription-auto'
+export const KIMI_SEARCH_PROVIDER_ID = 'moonrail-kimi'
+export const KIMI_AUTO_SEARCH_PROVIDER_ID = 'moonrail-kimi-auto'
 export const CODEX_PROVIDER = 'openai-codex'
 export const CODEX_AUTO_SEARCH_PROVIDER_ID = 'codex-subscription-auto'
 export const DEFAULT_SEARCH_TIMEOUT_MS = 15_000
