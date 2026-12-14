@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-12-14
+
+- Support DSH 0.3.0-rc.1 alongside rc.2, with an offline regression run against the actual RC1 host packages.
+
 ## 1.0.0 — 2026-12-14 (Moonrail)
 
 - First independent Moonrail for Kimi release: new package identity, bilingual branding, original icon, and updates through the DSH plugin market.

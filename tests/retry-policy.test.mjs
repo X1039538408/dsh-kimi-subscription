@@ -3,7 +3,7 @@ import test from 'node:test'
 
 import { apply as applyRetry } from '@deepseek-ai/dsh-llm-retry'
 const id = 'offline-kimi-retry-test'
-const createSession = process.env.DSH_KIMI_TEST_HOST === 'dsh-0.3.0'
+const createSession = process.env.DSH_KIMI_TEST_HOST?.startsWith('dsh-0.3.0')
   ? await (async () => {
     const { Session } = await import('@deepseek-ai/dsh-session-store')
     const { buildSessionHeader, checkSessionLog } = await import('@deepseek-ai/dsh-session')
