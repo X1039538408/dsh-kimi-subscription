@@ -6,23 +6,10 @@
 
 ## 安装与兼容性
 
-本仓库的 DSH peer 声明为 `>=0.1.1-rc.2 <0.3.0-0`；已记录的验证版本、依赖版本与验证范围见 [compatibility.json](../compatibility.json) 和 [package.json](../package.json)。兼容范围不代表其中每个版本都经过完整 GUI、登录和真实模型调用验证。
+兼容版 `dsh-kimi-subscription@1.5.3` 支持 DSH 0.3.0-rc.2，不支持 rc.1。兼容范围见 [compatibility.json](../compatibility.json)。
 
-**桌面应用（唯一支持的方式）：** 打开桌面应用的**插件**页，点击**添加插件**，在**包名或地址**中填入 `dsh-kimi-subscription`，在**安装源**中选择**官方源**，然后点击**安装**。同一个输入框也接受 GitHub 仓库地址和本机插件目录的绝对路径。
+在 DSH 的插件市场中添加[市场源](https://raw.githubusercontent.com/X1039538408/dsh-plugins/main/market.json)，安装 **Kimi 订阅**。也可在「添加插件」中输入 `github:X1039538408/dsh-kimi-subscription#main`。安装后按 DSH 提示重启。上游 [npm 版](https://www.npmjs.com/package/dsh-kimi-subscription)不等同于本兼容版。
 
-安装完成后**手动重启桌面应用**；应用自身会提示「更改将在下次启动生效」。
-
-需要可重复安装时，在同一个输入框中把版本一起写上（版本号换成你要的）：
-
-```text
-dsh-kimi-subscription@1.5.2
-```
-
-从 [GitHub Releases](https://github.com/BaronCyrus/dsh-kimi-subscription/releases/latest) 下载 `dsh-kimi-subscription-1.5.2.tgz` 后，也可以改用该文件的绝对路径安装，适合离线或审计场景。
-
-**其它 profile（例如自建 profile）：** `dsh plugin --profile <name> add dsh-kimi-subscription@latest` 仍可用于非桌面 profile。**不要**对 `desktop` 使用它：CLI 会直接拒绝（`profile "desktop" is managed exclusively by the Electron application`），请改用上面的插件页。
-
-插件页只列出当前部署中存在的 profile；如果提示「本部署没有可管理的 profile」，说明 profile 尚未就绪，应先在桌面应用中完成初始化。分享诊断信息前请检查并隐藏个人路径和敏感配置，不要公开整份配置。
 
 ## 登录与凭据
 

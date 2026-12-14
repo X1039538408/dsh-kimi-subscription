@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.3 — 2026-12-14
+
+- Compatibility fork: add DeepSeek Harness 0.3.0-rc.2 support while keeping the existing 0.1/0.2 compatibility range.
+- Use the host's pi-ai 1.9 catalog without duplicating K3.1 models, and keep K3.1 Pro and Highspeed ahead of K3 in the picker.
+- Distribute the fork from X1039538408's DSH plugin market, not npm.
+
 ## 1.5.2 — 2026-12-12
 
 - Fix [#8](https://github.com/BaronCyrus/dsh-kimi-subscription/issues/8) on DSH 0.2.3-alpha.2. After a tool returned an image, each later request that retained it failed with `Image request maxImageBytes must be a positive integer.` Update the plugin, fully restart DSH and retry in the same conversation.

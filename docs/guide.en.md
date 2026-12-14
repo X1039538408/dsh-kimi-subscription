@@ -6,25 +6,10 @@ This guide expands installation, access, search, and troubleshooting details. St
 
 ## Installation and compatibility
 
-The repository declares a DSH peer range of `>=0.1.1-rc.2 <0.3.0-0`. Recorded versions, dependencies, and validation scope are in [compatibility.json](../compatibility.json) and [package.json](../package.json). A declared range does not mean every version has passed complete GUI, sign-in, and live-model checks.
+The compatibility build `dsh-kimi-subscription@1.5.3` supports DSH 0.3.0-rc.2, not rc.1. See [compatibility.json](../compatibility.json) for the declared range.
 
-**Desktop application (the only supported way):** open the app's **Plugins** page, click **Add plugin**, enter `dsh-kimi-subscription` as the **package name or address**, choose the **official** install source, then click **Install**. The same field also accepts a GitHub repository address or an absolute path to a local plugin directory.
+Add the [market source](https://raw.githubusercontent.com/X1039538408/dsh-plugins/main/market.json) and install **Kimi Subscription**, or enter `github:X1039538408/dsh-kimi-subscription#main` in Add plugin. Restart when prompted. The [upstream npm package](https://www.npmjs.com/package/dsh-kimi-subscription) is a separate distribution.
 
-**Manually restart the desktop application afterwards**; the app itself reports that changes take effect on the next launch.
-
-For a reproducible install, add the version in that same field (substitute the version you want):
-
-```text
-dsh-kimi-subscription@1.5.2
-```
-
-A `dsh-kimi-subscription-1.5.2.tgz` downloaded from [GitHub Releases](https://github.com/BaronCyrus/dsh-kimi-subscription/releases/latest) can be installed from its absolute path instead, which suits offline or audited setups.
-
-**Other profiles (for example a scratch profile):** `dsh plugin --profile <name> add dsh-kimi-subscription@latest` still works for non-desktop profiles. Do **not** use it for `desktop`: the CLI refuses it outright (`profile "desktop" is managed exclusively by the Electron application`). Use the Plugins page above instead.
-
-The Plugins page lists only the profiles that exist in this deployment. If it reports that there is no manageable profile, the profile is not ready yet and should be initialized in the desktop application first. Before sharing diagnostics, check for and hide personal paths and sensitive configuration; never publish a whole config.
-
-Restart the desktop application after installation. For further local checks on a non-desktop profile, `dsh --profile <name> --dump-config` should show one `kimi-subscription` entry.
 
 ## Sign-in and credentials
 

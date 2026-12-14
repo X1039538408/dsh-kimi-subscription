@@ -56,7 +56,7 @@ test('release package includes bilingual documentation and the README mascot', a
   for (const path of ['docs/guide.zh-CN.md', 'docs/guide.en.md']) {
     const guide = await read(path)
     assert.ok(guide.includes(`${manifest.name}@${manifest.version}`), `${path} must pin the release version`)
-    assert.ok(guide.includes(`${manifest.name}-${manifest.version}.tgz`), `${path} must name the release archive`)
+    assert.ok(guide.includes('https://raw.githubusercontent.com/X1039538408/dsh-plugins/main/market.json'), `${path} must link to the market`)
   }
   assert.ok((await read('CHANGELOG.md')).includes(`## ${manifest.version}`))
 })

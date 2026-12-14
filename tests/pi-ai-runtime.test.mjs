@@ -119,7 +119,6 @@ test('K3.1 Pro and K3.1 Pro Highspeed follow Kimi Code model documentation', () 
     assert.equal(model.contextWindow, 1048576)
     assert.deepEqual(model.thinkingLevelMap, LOW_HIGH_MAX)
     assert.equal(model.reasoning, true)
-    assert.deepEqual(model.cost, { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 })
     // The wire protocol, endpoint, and limits are k3's.
     assert.equal(model.api, k3.api)
     assert.equal(model.baseUrl, k3.baseUrl)
@@ -136,6 +135,8 @@ test('K3.1 models are added only while the installed catalog lacks them', () => 
   assert.deepEqual(merged.map(model => model.id), ['k3.1-pro', 'k3.1-pro-highspeed', 'k3'])
   assert.equal(merged[0], upstream, 'an entry pi-ai ships is kept as it is')
   assert.equal(merged[1].name, 'Kimi K3.1 Pro Highspeed')
+  assert.deepEqual(merged[1].cost, { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 })
+  assert.deepEqual(withK31ProModels([k3, merged[1], upstream]), merged)
 
   // Without k3 there is no Kimi Code protocol entry to start from.
   const legacy = [{ id: 'kimi-for-coding' }]

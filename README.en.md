@@ -39,15 +39,7 @@ You need **DeepSeek Harness** and an active **Kimi Code subscription**. For DSH 
 
 ### 1. Install the plugin
 
-Open the desktop application's **Plugins** page, click **Add plugin**, and enter this as the **package name or address**:
-
-```text
-dsh-kimi-subscription
-```
-
-Choose the **official** install source, then click **Install**. The same field also accepts a GitHub repository address or an absolute path to a local plugin directory; to pin a version, enter `dsh-kimi-subscription@1.5.2`.
-
-Then **manually restart the desktop application** — it reports that changes take effect on the next launch, and refreshing the page alone does not reload the plugin inside the Host process.
+This is a compatibility fork of [BaronCyrus's original project](https://github.com/BaronCyrus/dsh-kimi-subscription). On DSH 0.3, upgrade to **0.3.0-rc.2**, then install **Kimi Subscription 1.5.3** from the [plugin market](https://raw.githubusercontent.com/X1039538408/dsh-plugins/main/market.json) or enter `github:X1039538408/dsh-kimi-subscription#main` in Add plugin. Restart when prompted.
 
 ### 2. Connect your subscription
 
@@ -58,19 +50,6 @@ Open **Settings → Kimi subscription**. Under **Kimi Code site**, choose the si
 ### 3. Select a model
 
 Choose a model your subscription can use from the **Kimi subscription** group, then start a conversation or coding task. A model appearing in the list does not guarantee that your account has access to it.
-
-<details>
-<summary>Verify the install / pin a version / install from <code>.tgz</code></summary>
-
-The **Plugins** page shows the installed state and version, and is also where you enable, disable, or uninstall.
-
-The install source can be switched next to it; to pin a version, put `dsh-kimi-subscription@<version>` straight into **package name or address**. For offline or audited setups, download `dsh-kimi-subscription-1.5.2.tgz` from [GitHub Releases](https://github.com/BaronCyrus/dsh-kimi-subscription/releases/latest) and install from that file's absolute path instead.
-
-**For non-desktop profiles only:** `dsh plugin --profile <name> add dsh-kimi-subscription@latest` works for a scratch profile. Do not use it for `desktop` — the CLI refuses it outright (`profile "desktop" is managed exclusively by the Electron application`). Use the Plugins page for the desktop app.
-
-Details are in [Installation and compatibility](docs/guide.en.md#installation-and-compatibility).
-
-</details>
 
 ## Daily use
 

@@ -22,7 +22,7 @@ const packageDirectory = file => {
   return realpathSync(directory)
 }
 
-/** The desktop installer's gate: every dsh peer must satisfy the runtime. */
+/** The installer prefers engines.dsh and otherwise checks each DSH peer. */
 const incompatiblePeers = (manifest, runtime) => Object.entries(manifest.peerDependencies)
   .filter(([name]) => name === '@deepseek-ai/dsh' || name.startsWith('@deepseek-ai/dsh-'))
   .filter(([, range]) => !semver.satisfies(runtime, range, { includePrerelease: true }))
@@ -58,10 +58,13 @@ test('bundle contributes one host row and one DSH client module', async () => {
   assert.deepEqual(incompatiblePeers(manifest, '0.2.1-rc.5'), [])
   assert.deepEqual(incompatiblePeers(manifest, '0.2.2-rc.1'), [])
   assert.deepEqual(incompatiblePeers(manifest, '0.2.3-alpha.2'), [])
-  // The next line is still refused, so the range is a claim about the 0.2 line
-  // rather than an unbounded "any future host" promise.
   assert.notDeepEqual(incompatiblePeers(manifest, '0.3.0-rc.1'), [])
+  assert.deepEqual(incompatiblePeers(manifest, '0.3.0-rc.2'), [])
   const compatibility = JSON.parse(await text('compatibility.json'))
+  assert.equal(manifest.engines.dsh, compatibility.acceptedRuntimeRange)
+  const accepts = version => semver.satisfies(version, manifest.engines.dsh, { includePrerelease: true })
+  assert.ok(accepts('0.3.0-rc.2'))
+  assert.ok(!accepts('0.3.0-rc.1') && !accepts('0.3.0') && !accepts('0.3.1'))
   // One range governs every host peer, and the recorded acceptance range must
   // name it, so the metadata cannot drift away from what the gate reads.
   for (const peerRange of Object.entries(manifest.peerDependencies)

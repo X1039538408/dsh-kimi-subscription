@@ -41,15 +41,7 @@
 
 ### 1. 安装插件
 
-打开桌面应用的**插件**页，点击**添加插件**，在**包名或地址**中填入：
-
-```text
-dsh-kimi-subscription
-```
-
-在**安装源**中选择**官方源**，然后点击**安装**。同一个输入框也接受 GitHub 仓库地址和本机插件目录的绝对路径；需要固定版本时填入 `dsh-kimi-subscription@1.5.2`。
-
-完成后**手动重启桌面应用** —— 应用自身会提示「更改将在下次启动生效」，仅刷新页面不会重新加载 Host 中的插件。
+这是 [BaronCyrus 上游项目](https://github.com/BaronCyrus/dsh-kimi-subscription)的兼容分支。DSH 0.3 用户需先升级到 **0.3.0-rc.2**，然后在[插件市场](https://raw.githubusercontent.com/X1039538408/dsh-plugins/main/market.json)安装 **Kimi 订阅 1.5.3**，或在「添加插件」中输入 `github:X1039538408/dsh-kimi-subscription#main`。按 DSH 提示重启。
 
 ### 2. 连接订阅
 
@@ -61,18 +53,6 @@ dsh-kimi-subscription
 
 在模型选择器中选择 **Kimi subscription** 分组下、你的订阅有权使用的模型，即可开始对话或编程。能在列表中看到模型，不代表账号一定具备调用权限。
 
-<details>
-<summary>检查安装 / 固定版本 / <code>.tgz</code> 安装</summary>
-
-在桌面应用的**插件**页可以看到已安装状态与版本，也可以在那里启用、停用或卸载。
-
-安装完成后在**安装源**旁可以切换镜像源；需要固定版本时把 `dsh-kimi-subscription@<version>` 直接填进**包名或地址**。离线或需要审计时，从 [GitHub Releases](https://github.com/BaronCyrus/dsh-kimi-subscription/releases/latest) 下载 `dsh-kimi-subscription-1.5.2.tgz`，改用该文件的绝对路径安装。
-
-**仅用于其它 profile：** `dsh plugin --profile <name> add dsh-kimi-subscription@latest` 可用于自建 profile。不要对 `desktop` 使用它 —— CLI 会直接拒绝（`profile "desktop" is managed exclusively by the Electron application`），桌面版请走插件页。
-
-细节见 [安装与兼容性](docs/guide.zh-CN.md#安装与兼容性)。
-
-</details>
 
 ## 日常使用
 

@@ -2,7 +2,15 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 
 import { apply as applyRetry } from '@deepseek-ai/dsh-llm-retry'
-import { Session } from '@deepseek-ai/dsh-session'
+const id = 'offline-kimi-retry-test'
+const createSession = process.env.DSH_KIMI_TEST_HOST === 'dsh-0.3.0'
+  ? await (async () => {
+    const { Session } = await import('@deepseek-ai/dsh-session-store')
+    const { buildSessionHeader, checkSessionLog } = await import('@deepseek-ai/dsh-session')
+    const { ArraySessionData } = await import('@deepseek-ai/dsh-session-data')
+    return () => Session.fromData(new ArraySessionData(checkSessionLog(id, buildSessionHeader(id), undefined, undefined, 'snapshot'), {}), { mode: 'create' })
+  })()
+  : (({ Session }) => () => Session.create(id))(await import('@deepseek-ai/dsh-session'))
 
 import { apply, PROVIDER } from '../src/index.js'
 
@@ -38,7 +46,7 @@ function pluginPolicy(t) {
 
 function retryHarness(t, policy) {
   t.mock.timers.enable({ apis: ['setTimeout'] })
-  const session = Session.create('offline-kimi-retry-test')
+  const session = createSession()
   const controller = new AbortController()
   const projections = new Map()
   // Replay the executor's own reducer over real, validated Session events.
