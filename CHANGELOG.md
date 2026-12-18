@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 — 2026-12-18
+
+- Add DeepSeek Harness 0.3.0-rc.3 and rc.4 to the compatibility range and regression matrix; keep rc.1 and rc.2 support.
+
 ## 1.0.1 — 2026-12-14
 
 - Support DSH 0.3.0-rc.1 alongside rc.2, with an offline regression run against the actual RC1 host packages.

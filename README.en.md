@@ -37,7 +37,7 @@ You need **DeepSeek Harness** and an active **Kimi Code subscription**. For DSH 
 
 ### 1. Install the plugin
 
-This is an independent fork of [BaronCyrus's original project](https://github.com/BaronCyrus/dsh-kimi-subscription). On **DSH 0.3.0-rc.1** or **0.3.0-rc.2**, install **Moonrail for Kimi 1.0.1** from the [plugin market](https://raw.githubusercontent.com/X1039538408/dsh-plugins/main/market.json) or enter `github:X1039538408/dsh-kimi-subscription#main` in Add plugin. Restart when prompted.
+This is an independent fork of [BaronCyrus's original project](https://github.com/BaronCyrus/dsh-kimi-subscription). On **DSH 0.3.0-rc.1 through rc.4**, install **Moonrail for Kimi 1.0.2** from the [plugin market](https://raw.githubusercontent.com/X1039538408/dsh-plugins/main/market.json) or enter `github:X1039538408/dsh-kimi-subscription#main` in Add plugin. Restart when prompted.
 
 ### 2. Connect your subscription
 
