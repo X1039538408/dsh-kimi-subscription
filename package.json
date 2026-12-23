@@ -1,6 +1,6 @@
 {
   "name": "dsh-moonrail-kimi",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "packageManager": "pnpm@10.32.1",
   "description": "Moonrail for Kimi: Kimi Code models, quota and web search in DeepSeek Harness",
   "type": "module",

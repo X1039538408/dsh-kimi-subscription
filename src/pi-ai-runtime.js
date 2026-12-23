@@ -130,36 +130,33 @@ const withKimiCodeMetadata = model => {
   return patch === undefined ? model : Object.freeze({ ...model, ...patch })
 }
 
-// Kimi Code added K3.1 Pro and K3.1 Pro Highspeed, which no pi-ai release
-// lists yet. Both are K3-series models on the same endpoint as `k3`, so each
-// starts from the installed catalog's `k3` entry, which carries the protocol
-// pi-ai speaks to Kimi Code. Kimi's model page gives the rest: up to 1M
-// context and low/high/max thinking (default high), which cannot be turned off;
-// Kimi answers a request that disables it with HTTP 400. Kimi Code meters
-// these by plan quota and lists no per-token price, so their cost is zero;
-// DSH never reads it.
+// Fill gaps in older pi-ai catalogs using the host's Kimi Code protocol.
+// These models offer up to 1M context and low/high/max thinking (default high),
+// with no Off setting. Inherit supported input types rather than advertising
+// video on host adapters that cannot send it.
 // https://www.kimi.com/code/docs/kimi-code/models.html
-const K31_PRO_MODELS = Object.freeze([
+const ADDITIONAL_K3_MODELS = Object.freeze([
+  Object.freeze({ id: 'k3.2-flash', name: 'Kimi K3.2 Flash' }),
   Object.freeze({ id: 'k3.1-pro', name: 'Kimi K3.1 Pro' }),
   Object.freeze({ id: 'k3.1-pro-highspeed', name: 'Kimi K3.1 Pro Highspeed' }),
 ])
-const K31_PRO_MODEL_PATCH = Object.freeze({
+const ADDITIONAL_K3_MODEL_PATCH = Object.freeze({
   contextWindow: 1048576,
   thinkingLevelMap: LOW_HIGH_MAX_THINKING_LEVEL_MAP,
   cost: Object.freeze({ input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }),
 })
 
 /**
- * Keep K3.1 Pro models before K3, preferring the installed catalog entries.
+ * Keep newer K3 models before K3, preferring the installed catalog entries.
  * @param catalog - pi-ai's Kimi Code models, in catalog order.
- * @returns the catalog with each missing K3.1 model ahead of `k3`, the order
+ * @returns the catalog with the newer models ahead of `k3`, the order
  *   of Kimi's model page; unchanged when there is no `k3` to start from.
  */
-export function withK31ProModels(catalog) {
+export function withAdditionalK3Models(catalog) {
   const k3 = catalog.findIndex(model => model.id === 'k3')
   if (k3 === -1) return catalog
-  const preferred = K31_PRO_MODELS.map(entry => catalog.find(model => model.id === entry.id)
-    ?? { ...catalog[k3], ...K31_PRO_MODEL_PATCH, ...entry })
+  const preferred = ADDITIONAL_K3_MODELS.map(entry => catalog.find(model => model.id === entry.id)
+    ?? { ...catalog[k3], ...ADDITIONAL_K3_MODEL_PATCH, ...entry })
   const ids = new Set(preferred.map(model => model.id))
   const remaining = catalog.filter(model => !ids.has(model.id))
   const anchor = remaining.findIndex(model => model.id === 'k3')
@@ -252,7 +249,7 @@ export function createKimiSubscriptionProvider({ onAuthRejected, oauth, fetchImp
     catalogBaseUrl: base.baseUrl,
     ...(fetchImpl === undefined ? {} : { fetchImpl }),
   })
-  const models = Object.freeze(withK31ProModels(base.getModels()).map(model => Object.freeze({
+  const models = Object.freeze(withAdditionalK3Models(base.getModels()).map(model => Object.freeze({
     ...withKimiCodeMetadata(model),
     provider: PROVIDER,
   })))

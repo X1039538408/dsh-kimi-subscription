@@ -6,7 +6,7 @@
 
 ## 安装与兼容性
 
-兼容版 `dsh-moonrail-kimi@1.0.2` 支持 DSH 0.3.0-rc.1 至 0.3.0-rc.4。兼容范围见 [compatibility.json](../compatibility.json)。
+兼容版 `dsh-moonrail-kimi@1.0.3` 支持 DSH 0.3.0-rc.1 至 0.3.0-rc.4。兼容范围见 [compatibility.json](../compatibility.json)。
 
 在 DSH 的插件市场中添加[市场源](https://raw.githubusercontent.com/X1039538408/dsh-plugins/main/market.json)，安装 **月轨 · Kimi 订阅**。也可在「添加插件」中输入 `github:X1039538408/dsh-kimi-subscription#main`。安装后按 DSH 提示重启。上游 [npm 版](https://www.npmjs.com/package/dsh-kimi-subscription)不等同于本兼容版。
 
@@ -34,7 +34,7 @@ API Key 和 OAuth 凭据由 DSH Host 的凭据服务管理。OAuth 支持自动�
 
 这些是插件的模型元数据，不是服务端容量或账号权限的保证，实现见 [pi-ai-runtime.js](../src/pi-ai-runtime.js)。
 
-Kimi Code 新上线的 **Kimi K3.1 Pro**（`k3.1-pro`）和 **Kimi K3.1 Pro Highspeed**（`k3.1-pro-highspeed`）还不在 pi-ai 目录里，插件按 [Kimi Code 模型文档](https://www.kimi.com/code/docs/kimi-code/models.html) 补上，排在 `k3` 前面。上下文声明为 `1048576`，思考档位为 `low` / `high` / `max`；不选档位时由 Kimi 使用默认的 `high`。这两个模型只支持思考模式，关闭思考的请求会被 Kimi 拒绝，所以档位里没有「关闭」。协议、端点和输出上限沿用目录里的 `k3`。Kimi 建议从其他模型改用 K3.1 Pro 时新开会话。
+**Kimi K3.2 Flash**（`k3.2-flash`）已加入模型列表，最高 1M 上下文，支持 `low` / `high` / `max`，默认 `high`，不支持关闭思考。官方支持图片和视频，但月轨仅显示当前 DSH 宿主能发送的输入类型。K3.1 Pro 系列继续保留；`k3` 和 `k3-256k` 已被官方标为即将下线。
 
 Kimi 开放平台的 [定价页](https://platform.kimi.com/docs/pricing/chat) 用的是另一套模型 ID（如 `kimi-k3.1-pro`、`kimi-k2.7-code-highspeed`），价格按 token 计，只适用于按量计费的 Open Platform。Kimi Code 按套餐额度计量，Kimi Code 模型文档表格以外的 ID 会被兜底到 K2.8 Preview 无思考版，所以插件只使用 Kimi Code 模型文档里的 ID。
 

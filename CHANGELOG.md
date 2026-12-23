@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3 — 2026-12-23
+
+- Add Kimi Code K3.2 Flash (`k3.2-flash`) to the subscription model picker, with up to 1M context and low/high/max thinking. Keep older K3 entries while Kimi Code still lists them.
+
 ## 1.0.2 — 2026-12-18
 
 - Add DeepSeek Harness 0.3.0-rc.3 and rc.4 to the compatibility range and regression matrix; keep rc.1 and rc.2 support.

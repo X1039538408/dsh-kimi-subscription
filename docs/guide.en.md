@@ -6,7 +6,7 @@ This guide expands installation, access, search, and troubleshooting details. St
 
 ## Installation and compatibility
 
-The compatibility build `dsh-moonrail-kimi@1.0.2` supports DSH 0.3.0-rc.1 through 0.3.0-rc.4. See [compatibility.json](../compatibility.json) for the declared range.
+The compatibility build `dsh-moonrail-kimi@1.0.3` supports DSH 0.3.0-rc.1 through 0.3.0-rc.4. See [compatibility.json](../compatibility.json) for the declared range.
 
 Add the [market source](https://raw.githubusercontent.com/X1039538408/dsh-plugins/main/market.json) and install **Moonrail for Kimi**, or enter `github:X1039538408/dsh-kimi-subscription#main` in Add plugin. Restart when prompted. The [upstream npm package](https://www.npmjs.com/package/dsh-kimi-subscription) is a separate distribution.
 
@@ -34,7 +34,7 @@ The repository corrects two catalog models locally, following the [Kimi Code mod
 
 These are plugin metadata, not a guarantee of backend capacity or account access. See [pi-ai-runtime.js](../src/pi-ai-runtime.js).
 
-Kimi Code's new **Kimi K3.1 Pro** (`k3.1-pro`) and **Kimi K3.1 Pro Highspeed** (`k3.1-pro-highspeed`) are not in the pi-ai catalog yet, so the plugin adds them from the [Kimi Code model documentation](https://www.kimi.com/code/docs/kimi-code/models.html), listed ahead of `k3`. They declare a context window of `1048576` and `low` / `high` / `max` thinking levels; with no level chosen, Kimi applies its default, `high`. Both models only support thinking mode and Kimi rejects a request that turns it off, so there is no Off level. The protocol, endpoint, and output limit come from the catalog's `k3`. Kimi recommends starting a new session rather than switching an existing one to K3.1 Pro.
+**Kimi K3.2 Flash** (`k3.2-flash`) is available with up to 1M context and `low`, `high`, or `max` thinking (`high` by default; no Off). Kimi Code supports images and video, but Moonrail advertises only the input types supported by the host adapter. K3.1 Pro remains available; Kimi Code marks `k3` and `k3-256k` as retiring soon.
 
 The Kimi Open Platform [pricing page](https://platform.kimi.com/docs/pricing/chat) uses other model IDs, such as `kimi-k3.1-pro` and `kimi-k2.7-code-highspeed`, with per-token prices that apply only to the pay-as-you-go Open Platform. Kimi Code meters by plan quota and serves an ID outside its model table with K2.8 Preview without thinking, so the plugin uses only the IDs in the Kimi Code model documentation.
 

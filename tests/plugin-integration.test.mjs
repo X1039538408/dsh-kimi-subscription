@@ -238,17 +238,18 @@ test('a Kimi request through the host adapter carries the system prompt and tool
 
 // Kimi rejects a K3.1 request that turns thinking off, so the picker must not
 // offer Off; with no effort chosen, Kimi applies the model default (high).
-test('the host adapter offers K3.1 Pro with low, high, and max effort only', async () => {
+test('the host adapter offers K3.2 Flash and K3.1 Pro with low, high, and max effort only', async () => {
   const host = fakeContext()
   await host.ctx.credentials.set(undefined, TEST_API_KEY)
   apply(host.ctx)
   const adapter = host.registered[0].adapter
   const models = await adapter.listModels(PROVIDER)
-  assert.deepEqual(models.slice(0, 2).map(model => [model.id, model.name]), [
+  assert.deepEqual(models.slice(0, 3).map(model => [model.id, model.name]), [
+    ['k3.2-flash', 'Kimi K3.2 Flash'],
     ['k3.1-pro', 'Kimi K3.1 Pro'],
     ['k3.1-pro-highspeed', 'Kimi K3.1 Pro Highspeed'],
   ])
-  for (const id of ['k3.1-pro', 'k3.1-pro-highspeed']) {
+  for (const id of ['k3.2-flash', 'k3.1-pro', 'k3.1-pro-highspeed']) {
     const resolved = await adapter.resolveModel(PROVIDER, id)
     assert.equal(resolved.context.contextWindow, 1048576)
     assert.deepEqual(resolved.reasoning.efforts.map(effort => effort.id), ['low', 'high', 'max'])
@@ -271,6 +272,7 @@ test('DSH validates the metadata of every Kimi subscription model', async t => {
   const resolved = []
   for (const { id } of await llm.listModels(PROVIDER)) resolved.push(await llm.resolveModelInfo(PROVIDER, id))
   assert.deepEqual(resolved.map(model => [model.id, model.reasoning?.efforts.map(effort => effort.id)]), [
+    ['k3.2-flash', ['low', 'high', 'max']],
     ['k3.1-pro', ['low', 'high', 'max']],
     ['k3.1-pro-highspeed', ['low', 'high', 'max']],
     ['k3', ['low', 'high', 'max']],
