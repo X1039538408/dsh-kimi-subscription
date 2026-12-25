@@ -6,7 +6,7 @@ This guide expands installation, access, search, and troubleshooting details. St
 
 ## Installation and compatibility
 
-The compatibility build `dsh-moonrail-kimi@1.0.3` supports DSH 0.3.0-rc.1 through 0.3.0-rc.4. See [compatibility.json](../compatibility.json) for the declared range.
+The compatibility build `dsh-moonrail-kimi@1.0.4` supports DSH 0.3.0-rc.1 through 0.3.0-rc.5. See [compatibility.json](../compatibility.json) for the declared range.
 
 Add the [market source](https://raw.githubusercontent.com/X1039538408/dsh-plugins/main/market.json) and install **Moonrail for Kimi**, or enter `github:X1039538408/dsh-kimi-subscription#main` in Add plugin. Restart when prompted. The [upstream npm package](https://www.npmjs.com/package/dsh-kimi-subscription) is a separate distribution.
 

@@ -39,7 +39,7 @@
 
 ### 1. 安装插件
 
-这是 [BaronCyrus 上游项目](https://github.com/BaronCyrus/dsh-kimi-subscription)的独立分支。DSH **0.3.0-rc.1 至 rc.4** 用户可从[插件市场](https://raw.githubusercontent.com/X1039538408/dsh-plugins/main/market.json)安装 **月轨 · Kimi 订阅 1.0.3**，或在「添加插件」中输入 `github:X1039538408/dsh-kimi-subscription#main`。按 DSH 提示重启。
+这是 [BaronCyrus 上游项目](https://github.com/BaronCyrus/dsh-kimi-subscription)的独立分支。DSH **0.3.0-rc.1 至 rc.5** 用户可从[插件市场](https://raw.githubusercontent.com/X1039538408/dsh-plugins/main/market.json)安装 **月轨 · Kimi 订阅 1.0.4**，或在「添加插件」中输入 `github:X1039538408/dsh-kimi-subscription#main`。按 DSH 提示重启。
 
 ### 2. 连接订阅
 

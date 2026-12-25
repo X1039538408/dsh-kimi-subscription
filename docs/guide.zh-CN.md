@@ -6,7 +6,7 @@
 
 ## 安装与兼容性
 
-兼容版 `dsh-moonrail-kimi@1.0.3` 支持 DSH 0.3.0-rc.1 至 0.3.0-rc.4。兼容范围见 [compatibility.json](../compatibility.json)。
+兼容版 `dsh-moonrail-kimi@1.0.4` 支持 DSH 0.3.0-rc.1 至 0.3.0-rc.5。兼容范围见 [compatibility.json](../compatibility.json)。
 
 在 DSH 的插件市场中添加[市场源](https://raw.githubusercontent.com/X1039538408/dsh-plugins/main/market.json)，安装 **月轨 · Kimi 订阅**。也可在「添加插件」中输入 `github:X1039538408/dsh-kimi-subscription#main`。安装后按 DSH 提示重启。上游 [npm 版](https://www.npmjs.com/package/dsh-kimi-subscription)不等同于本兼容版。
 
