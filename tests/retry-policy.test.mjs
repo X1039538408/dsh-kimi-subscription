@@ -3,7 +3,7 @@ import test from 'node:test'
 
 import { apply as applyRetry } from '@deepseek-ai/dsh-llm-retry'
 const id = 'offline-kimi-retry-test'
-const createSession = process.env.DSH_KIMI_TEST_HOST?.startsWith('dsh-0.3.0')
+const createSession = /^dsh-0\.[34]\.0/u.test(process.env.DSH_KIMI_TEST_HOST)
   ? await (async () => {
     const { Session } = await import('@deepseek-ai/dsh-session-store')
     const { buildSessionHeader, checkSessionLog } = await import('@deepseek-ai/dsh-session')
@@ -45,6 +45,7 @@ function pluginPolicy(t) {
 }
 
 function retryHarness(t, policy) {
+  const requestFinish = process.env.DSH_KIMI_TEST_HOST === 'dsh-0.4.0-rc.1'
   t.mock.timers.enable({ apis: ['setTimeout'] })
   const session = createSession()
   const controller = new AbortController()
@@ -73,7 +74,7 @@ function retryHarness(t, policy) {
       stateOf,
     },
     on(event, callback) {
-      assert.equal(event, 'agent/request-error')
+      assert.equal(event, requestFinish ? 'agent/request-finish' : 'agent/request-error')
       listener = callback
       return () => {}
     },
@@ -94,8 +95,9 @@ function retryHarness(t, policy) {
         agent: { session },
         turn: 1,
         step: 1,
-        provider: PROVIDER,
-        failure,
+        ...(requestFinish
+          ? { config: { provider: PROVIDER }, reason: { kind: 'error', failure } }
+          : { provider: PROVIDER, failure }),
         retryPolicy: policy,
         signal: controller.signal,
       }, next)
