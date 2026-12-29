@@ -45,7 +45,7 @@ function pluginPolicy(t) {
 }
 
 function retryHarness(t, policy) {
-  const requestFinish = process.env.DSH_KIMI_TEST_HOST === 'dsh-0.4.0-rc.1'
+  const requestFinish = process.env.DSH_KIMI_TEST_HOST?.startsWith('dsh-0.4.0-rc.')
   t.mock.timers.enable({ apis: ['setTimeout'] })
   const session = createSession()
   const controller = new AbortController()

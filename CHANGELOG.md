@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.6 — 2026-12-29
+
+- Add DeepSeek Harness 0.4.0-rc.2 to the supported releases and offline test matrix, keeping rc.1 and older hosts.
+
 ## 1.0.5 — 2026-12-28
 
 - Support DeepSeek Harness 0.4.0-rc.1 with Cordis 4.3.0 and pi-ai 1.11.0, retaining the previous host matrix.

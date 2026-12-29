@@ -64,13 +64,15 @@ test('bundle contributes one host row and one DSH client module', async () => {
   assert.deepEqual(incompatiblePeers(manifest, '0.3.0-rc.4'), [])
   assert.deepEqual(incompatiblePeers(manifest, '0.3.0-rc.5'), [])
   assert.deepEqual(incompatiblePeers(manifest, '0.4.0-rc.1'), [])
+  assert.deepEqual(incompatiblePeers(manifest, '0.4.0-rc.2'), [])
   const compatibility = JSON.parse(await text('compatibility.json'))
   assert.equal(manifest.engines.dsh, compatibility.acceptedRuntimeRange)
   const accepts = version => semver.satisfies(version, manifest.engines.dsh, { includePrerelease: true })
   assert.ok(accepts('0.3.0-rc.1') && accepts('0.3.0-rc.2'))
   assert.ok(accepts('0.3.0-rc.3') && accepts('0.3.0-rc.4') && accepts('0.3.0-rc.5'))
   assert.ok(!accepts('0.3.0-rc.6') && !accepts('0.3.0') && !accepts('0.3.1'))
-  assert.ok(accepts('0.4.0-rc.1') && !accepts('0.4.0-alpha.3') && !accepts('0.4.0-rc.2'))
+  assert.ok(accepts('0.4.0-rc.1') && accepts('0.4.0-rc.2'))
+  assert.ok(!accepts('0.4.0-alpha.3') && !accepts('0.4.0-rc.3') && !accepts('0.4.1-alpha.1'))
   // One range governs every host peer, and the recorded acceptance range must
   // name it, so the metadata cannot drift away from what the gate reads.
   for (const peerRange of Object.entries(manifest.peerDependencies)
@@ -157,7 +159,9 @@ test('the host baseline loads one pi-ai for the host adapter and the plugin', as
   const { version: host } = JSON.parse(await readFile(adapterManifest, 'utf8'))
   const line = `${semver.major(host)}.${semver.minor(host)}.${semver.patch(host)}`
   const installed = JSON.parse(await readFile(join(plugin, 'package.json'), 'utf8'))
-  assert.equal(installed.version, JSON.parse(await text('compatibility.json')).piAi[line])
+  const { piAi } = JSON.parse(await text('compatibility.json'))
+  assert.equal(installed.version, piAi[host] ?? piAi[line])
+  assert.ok(semver.satisfies(installed.version, JSON.parse(await text('package.json')).peerDependencies['@earendil-works/pi-ai']))
 })
 
 // The extra runs under tests/hosts must reach the packages they name.
