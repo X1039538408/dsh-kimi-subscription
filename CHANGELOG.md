@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.7 — 2027-01-02
+
+- Add DSH 0.4.1-alpha.2 preview support alongside 0.4.0-rc.2 and earlier supported hosts.
+
 ## 1.0.6 — 2026-12-29
 
 - Add DeepSeek Harness 0.4.0-rc.2 to the supported releases and offline test matrix, keeping rc.1 and older hosts.

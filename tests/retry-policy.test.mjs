@@ -3,7 +3,7 @@ import test from 'node:test'
 
 import { apply as applyRetry } from '@deepseek-ai/dsh-llm-retry'
 const id = 'offline-kimi-retry-test'
-const createSession = /^dsh-0\.[34]\.0/u.test(process.env.DSH_KIMI_TEST_HOST)
+const createSession = /^dsh-0\.[34]\./u.test(process.env.DSH_KIMI_TEST_HOST)
   ? await (async () => {
     const { Session } = await import('@deepseek-ai/dsh-session-store')
     const { buildSessionHeader, checkSessionLog } = await import('@deepseek-ai/dsh-session')
@@ -45,7 +45,7 @@ function pluginPolicy(t) {
 }
 
 function retryHarness(t, policy) {
-  const requestFinish = process.env.DSH_KIMI_TEST_HOST?.startsWith('dsh-0.4.0-rc.')
+  const requestFinish = process.env.DSH_KIMI_TEST_HOST?.startsWith('dsh-0.4.')
   t.mock.timers.enable({ apis: ['setTimeout'] })
   const session = createSession()
   const controller = new AbortController()
@@ -61,11 +61,19 @@ function retryHarness(t, policy) {
     )
   }
   let listener
-  let dispose
+  // 0.4.1 runs retry work on the fiber instead of registering a cleanup effect.
+  const lifetime = new AbortController()
+  let dispose = () => lifetime.abort()
   applyRetry({
     // DSH 0.2.2 reads state through the handle register returns and checks
     // that its own fiber is live; DSH 0.2.1 asks sessionProjections by key.
-    fiber: { uid: 1 },
+    fiber: {
+      uid: 1,
+      get isLive() { return !lifetime.signal.aborted },
+      get isDisposed() { return lifetime.signal.aborted },
+      signal: lifetime.signal,
+      task: run => run(),
+    },
     sessionProjections: {
       register(projection) {
         projections.set(projection.key, projection)

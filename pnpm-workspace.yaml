@@ -17,3 +17,4 @@ overrides:
   '@deepseek-ai/dsh-llm-pi-ai@0.3.0-rc.5>@earendil-works/pi-ai': 1.9.0
   '@deepseek-ai/dsh-llm-pi-ai@0.4.0-rc.1>@earendil-works/pi-ai': 1.11.0
   '@deepseek-ai/dsh-llm-pi-ai@0.4.0-rc.2>@earendil-works/pi-ai': 1.12.0
+  '@deepseek-ai/dsh-llm-pi-ai@0.4.1-alpha.2>@earendil-works/pi-ai': 1.12.0

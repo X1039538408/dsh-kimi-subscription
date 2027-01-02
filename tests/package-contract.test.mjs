@@ -65,6 +65,7 @@ test('bundle contributes one host row and one DSH client module', async () => {
   assert.deepEqual(incompatiblePeers(manifest, '0.3.0-rc.5'), [])
   assert.deepEqual(incompatiblePeers(manifest, '0.4.0-rc.1'), [])
   assert.deepEqual(incompatiblePeers(manifest, '0.4.0-rc.2'), [])
+  assert.deepEqual(incompatiblePeers(manifest, '0.4.1-alpha.2'), [])
   const compatibility = JSON.parse(await text('compatibility.json'))
   assert.equal(manifest.engines.dsh, compatibility.acceptedRuntimeRange)
   const accepts = version => semver.satisfies(version, manifest.engines.dsh, { includePrerelease: true })
@@ -72,6 +73,7 @@ test('bundle contributes one host row and one DSH client module', async () => {
   assert.ok(accepts('0.3.0-rc.3') && accepts('0.3.0-rc.4') && accepts('0.3.0-rc.5'))
   assert.ok(!accepts('0.3.0-rc.6') && !accepts('0.3.0') && !accepts('0.3.1'))
   assert.ok(accepts('0.4.0-rc.1') && accepts('0.4.0-rc.2'))
+  assert.ok(accepts('0.4.1-alpha.2') && !accepts('0.4.1-alpha.3') && !accepts('0.4.1'))
   assert.ok(!accepts('0.4.0-alpha.3') && !accepts('0.4.0-rc.3') && !accepts('0.4.1-alpha.1'))
   // One range governs every host peer, and the recorded acceptance range must
   // name it, so the metadata cannot drift away from what the gate reads.
